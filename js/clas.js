@@ -78,9 +78,9 @@ function todosClas() {
   Object.values(salvos).filter(c => !c.npc).forEach(c => lista.push(c));
   return lista.sort((a, b) => b.respeito - a.respeito);
 }
-const claPorId = (id) => todosClas().find(c => c.id === id);
+let claPorId = (id) => todosClas().find(c => c.id === id);
 function salvarCla(c) { const m = lerClas(); m[c.id] = c; gravarClas(m); }
-const meuCla = (p) => (p && p.cla ? claPorId(p.cla) : null);
+let meuCla = (p) => (p && p.cla ? claPorId(p.cla) : null);
 const tagCla = (p) => { const c = meuCla(p); return c ? `<span class="cla-tag" style="--cc:${c.cor}">[${c.tag}]</span>` : ''; };
 function registrarLog(c, txt) { c.log = [{ t: Date.now(), txt }, ...(c.log || [])].slice(0, 30); }
 
