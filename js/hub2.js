@@ -386,7 +386,7 @@ function abrirMenu() {
       </div>
     </div>
 
-    <div class="mn3-legal">Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK. Sprites: PMD SpriteCollab e PokéSprite.</div>`, 'tela-menu tela-menu3 tela-menu4');
+    <div class="mn3-legal">Criado por <b>Victor Lobo</b> · Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK. Sprites: PMD SpriteCollab e PokéSprite.</div>`, 'tela-menu tela-menu3 tela-menu4');
   ativarSprites(t);
   const jogar = (modo) => {
     tocar('enviar');

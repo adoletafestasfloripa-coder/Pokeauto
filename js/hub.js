@@ -17,7 +17,7 @@ const AVATARES = [25, 1, 4, 7, 133, 52, 152, 155, 158, 252, 255, 258];
 const PERFIS = (() => {
   try { return JSON.parse(localStorage.getItem('pac.perfis')) || { lista: [], atual: null }; } catch { return { lista: [], atual: null }; }
 })();
-const salvarPerfis = () => { try { localStorage.setItem('pac.perfis', JSON.stringify(PERFIS)); } catch {} };
+let salvarPerfis = () => { try { localStorage.setItem('pac.perfis', JSON.stringify(PERFIS)); } catch {} };
 const perfilAtual = () => prepararCosmeticos(PERFIS.lista.find(p => p.id === PERFIS.atual) || null);
 
 function ligaDe(pdl) {
@@ -600,7 +600,7 @@ function abrirMenu() {
       </div>
     </div>
 
-    <div class="mn3-legal">Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK. Sprites: PMD SpriteCollab e PokéSprite.</div>`, 'tela-menu tela-menu3');
+    <div class="mn3-legal">Criado por <b>Victor Lobo</b> · Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK. Sprites: PMD SpriteCollab e PokéSprite.</div>`, 'tela-menu tela-menu3');
   ativarSprites(t);
   const jogar = (modo) => {
     tocar('enviar');
@@ -697,7 +697,7 @@ function abrirCreditos() {
   abrirModal(`
     <h2 class="fita fita-grande">Créditos</h2>
     <div class="como">
-      <p><b>Poké Auto Chess</b>, um auto chess de Pokémon feito com carinho pelo Victor.</p>
+      <p><b>Poké Auto Chess</b>, um auto chess de Pokémon criado por <b>Victor Lobo</b>.</p>
       <p>Sprites dos Pokémon: PMD SpriteCollab. Ícones de itens: PokéSprite (msikma).</p>
       <p>Visual inspirado no Pokélatro e no PokéBonk. Cenários pintados em pixel art HD-2D.</p>
       <p class="fraco">Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK.</p>
