@@ -151,6 +151,13 @@ const ICO3 = (() => {
       estrela(48, 50, 14, 6, 5, ['#ffffff', '#fff2a0']); brilho(30, 24, 4);
     },
     online() { D.salas(); },
+    kofi() {
+      forma(() => { x.beginPath(); x.moveTo(14, 34); x.lineTo(70, 34); x.lineTo(66, 76); x.quadraticCurveTo(64, 86, 54, 86); x.lineTo(30, 86); x.quadraticCurveTo(20, 86, 18, 76); x.closePath(); }, grad(14, 34, 70, 86, ['#ffffff', '#e8f4ff', '#9ac8f0']));
+      x.save(); x.lineWidth = 9; x.strokeStyle = TINTA; x.beginPath(); x.arc(72, 52, 11, -1.3, 1.3); x.stroke(); x.lineWidth = 4; x.strokeStyle = '#e8f4ff'; x.stroke(); x.restore();
+      forma(() => { x.beginPath(); x.ellipse(42, 36, 27, 6, 0, 0, Math.PI * 2); }, grad(0, 30, 0, 42, ['#a86a3a', '#5a3014']), { borda: 4, luz: false });
+      forma(() => { x.beginPath(); x.moveTo(42, 72); x.bezierCurveTo(26, 62, 26, 48, 35, 46); x.bezierCurveTo(39, 45, 42, 48, 42, 51); x.bezierCurveTo(42, 48, 45, 45, 49, 46); x.bezierCurveTo(58, 48, 58, 62, 42, 72); x.closePath(); }, radial(38, 54, 18, ['#ffd0e0', '#ff5a6a', '#c8183a']), { borda: 4 });
+      for (const [sx, d] of [[30, 0], [44, 4], [58, 2]]) { x.save(); x.lineWidth = 3.5; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.moveTo(sx, 26 - d); x.quadraticCurveTo(sx - 5, 18 - d, sx, 12 - d); x.quadraticCurveTo(sx + 5, 6 - d, sx, 2 - d); x.stroke(); x.restore(); }
+    },
     creditos() {
       forma(() => { x.beginPath(); x.moveTo(48, 82); x.bezierCurveTo(14, 58, 8, 36, 22, 24); x.bezierCurveTo(34, 14, 46, 22, 48, 32); x.bezierCurveTo(50, 22, 62, 14, 74, 24); x.bezierCurveTo(88, 36, 82, 58, 48, 82); x.closePath(); }, radial(40, 40, 46, ['#ffd0e0', '#ff5a8a', '#b81a4a']));
       brilho(30, 34, 6); brilho(66, 30, 3.5);

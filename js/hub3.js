@@ -5,6 +5,9 @@
 //  Clã, mostra a sigla do clã ao lado do nome e faz o botão "Online"
 //  abrir as Salas.
 // =====================================================================
+// Ko-fi do Victor: quem quiser apoiar o jogo
+const KOFI_URL = 'https://ko-fi.com/victorlobo';
+const linkKofi = (txt = 'Apoie no Ko-fi') => `<a class="kofi-link" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer">${ico('m-kofi')} ${txt}</a>`;
 const _abrirMenuSalas = abrirMenu;
 abrirMenu = function () {
   if (typeof pararSala === 'function') pararSala();
@@ -25,6 +28,11 @@ abrirMenu = function () {
   if (on) { on.innerHTML = `<span>${ico('m-salas')}</span>Salas`; on.onclick = () => { tocar('abrir'); clearInterval(MENU.vida); abrirSalas(); }; }
   const s = t.querySelector('#mSalas'); if (s) s.onclick = () => { tocar('abrir'); clearInterval(MENU.vida); abrirSalas(); };
   const k = t.querySelector('#mCla'); if (k) k.onclick = () => { tocar('abrir'); clearInterval(MENU.vida); abrirCla(); };
+  const red = t.querySelector('.mn3-redondos');
+  if (red && !red.querySelector('#mKofi')) {
+    red.insertAdjacentHTML('beforeend', `<a class="mn3-red mn3-kofi" id="mKofi" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer" title="Apoie o Poké Auto Chess no Ko-fi"><span>${ico('m-kofi')}</span>Apoiar</a>`);
+    red.querySelector('#mKofi').addEventListener('click', () => tocar('captura'));
+  }
   const jg = t.querySelector('#mBots');
   if (jg) jg.onclick = () => { tocar('abrir'); escolherModoJogo(p); };
   ativarSprites(t);

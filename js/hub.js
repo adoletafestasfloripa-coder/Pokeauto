@@ -701,6 +701,7 @@ function abrirCreditos() {
       <p>Sprites dos Pokémon: PMD SpriteCollab. Ícones de itens: PokéSprite (msikma).</p>
       <p>Visual inspirado no Pokélatro e no PokéBonk. Cenários pintados em pixel art HD-2D.</p>
       <p class="fraco">Fan-game não oficial e sem fins lucrativos. Pokémon © Nintendo, Creatures, GAME FREAK.</p>
+      <p class="kofi-cred">Gostou do jogo? Se quiser apoiar, fique à vontade: ${typeof linkKofi === 'function' ? linkKofi('ko-fi.com/victorlobo') : '<a href="https://ko-fi.com/victorlobo" target="_blank" rel="noopener noreferrer">ko-fi.com/victorlobo</a>'}</p>
     </div>
     <button class="btn b-grande" id="bOkCred">Fechar</button>`);
   $('bOkCred').onclick = () => fecharModal();

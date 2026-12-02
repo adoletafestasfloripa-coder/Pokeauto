@@ -203,7 +203,7 @@ abrirLogin = function (criando) {
   if (!caixa) return;
   const pintar = () => {
     caixa.querySelector('.ct-cartao')?.remove();
-    caixa.insertAdjacentHTML('beforeend', cartaoConta() + '<div class="ct-autor">Criado por <b>Victor Lobo</b></div>');
+    caixa.insertAdjacentHTML('beforeend', cartaoConta() + `<div class="ct-autor">Criado por <b>Victor Lobo</b> · ${linkKofi('Apoiar no Ko-fi')}</div>`);
     ligarCartaoConta(caixa);
   };
   if (ON.cli) pintar();
