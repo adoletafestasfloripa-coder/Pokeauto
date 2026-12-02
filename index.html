@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poké Auto Chess</title>
+  <link rel="icon" type="image/png" href="assets/icone/icone-256.png">
+  <meta name="theme-color" content="#1b1030">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="game">
+  <div id="fundo"></div>
+  <div id="veuHud"></div>
+
+  <!-- topo -->
+  <header id="topo">
+    <div class="logo">
+      <div class="logo-txt"><span class="l1">POKÉ</span><span class="l2">AUTO CHESS</span></div>
+      <div class="fita fita-logo">Batalha automática</div>
+    </div>
+    <button class="btn b-peq papel" id="bPausa" title="Pausa (Esc)">Menu</button>
+    <div class="caixa estagio" id="estagio"></div>
+    <div class="caixa vs" id="vs"></div>
+  </header>
+
+  <!-- coluna da esquerda -->
+  <aside id="esq">
+    <div class="caixa painel" id="painelSin">
+      <div class="rot rot-linha"><span>Sinergias</span><span class="fraco">tipos</span></div>
+      <div id="sinergias"></div>
+    </div>
+    <div class="caixa painel" id="painelInfo"><div id="info"></div></div>
+  </aside>
+
+  <!-- centro: arena, banco e loja -->
+  <section id="centro">
+    <div class="arena">
+      <div id="tabuleiro" data-alvo="campo">
+        <div id="cenario"></div>
+        <div id="ladoMeu" class="lado-meu"></div>
+        <div id="faixaLado" class="faixa-lado">Adversário</div>
+        <div id="mira" class="mira"></div>
+        <div id="unidades"></div>
+        <div id="fx"></div>
+        <div id="particulas"></div>
+        <div id="cenarioFrente"></div>
+        <div id="parceiro" class="parceiro-arena" title="Seu parceiro"></div>
+        <div id="pops"></div>
+        <div id="anuncio" class="anuncio"></div>
+      </div>
+    </div>
+    <div class="caixa banco-wrap">
+      <div class="rot rot-linha"><span>Banco</span><span id="bancoInfo"></span></div>
+      <div id="banco"></div>
+    </div>
+    <div id="barraLoja">
+      <div class="caixa nivelBox" id="nivelBox"></div>
+      <div class="caixa lojaBox">
+        <div class="rot rot-linha"><span>Loja</span><span id="odds"></span></div>
+        <div id="loja"></div>
+        <div id="zonaVenda" class="zona-venda">Solte aqui para vender</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- coluna da direita -->
+  <aside id="dir">
+    <div class="caixa painel" id="painelLobby">
+      <div class="rot rot-linha"><span>Treinadores</span><span id="vivosInfo"></span></div>
+      <div id="lobby"></div>
+    </div>
+    <div class="caixa painel" id="painelItens">
+      <div class="rot rot-linha"><span>Itens</span><span class="fraco">arraste para um Pokémon</span></div>
+      <div id="itens"></div>
+    </div>
+    <div class="caixa painel" id="painelAcoes">
+      <div class="ouroBox" id="ouroBox"></div>
+      <div class="linha-btn">
+        <button id="bAtualizar" class="btn b-azul"></button>
+        <button id="bTravar" class="btn b-peq"></button>
+      </div>
+      <button id="bLutar" class="btn b-grande"></button>
+    </div>
+  </aside>
+
+  <div id="notifs"></div>
+  <div id="telas" class="hidden"></div>
+  <div id="modal" class="hidden"></div>
+  <div id="tip" class="caixa"></div>
+  <div id="aviso" class="aviso"></div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/kanto.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/sprites_mega.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/cosmeticos.js"></script>
+<script src="js/cenario.js"></script>
+<script src="js/clareira.js"></script>
+<script src="js/parallax.js"></script>
+<script src="js/hd2d.js"></script>
+<script src="js/icones2.js"></script>
+<script src="js/palco.js"></script>
+<script src="js/combate.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/novidades.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/tela.js"></script>
+<script src="js/hub2.js"></script>
+<script src="js/conquistas.js"></script>
+<script src="js/perfil.js"></script>
+<script src="js/megas.js"></script>
+<script src="js/carrossel2.js"></script>
+<script src="js/bencaos2.js"></script>
+<script src="js/megafx.js"></script>
+<script src="js/fimpartida.js"></script>
+<script src="js/molduras3.js"></script>
+<script src="js/clas.js"></script>
+<script src="js/salas.js"></script>
+<script src="js/viridian.js"></script>
+<script src="js/icones3.js"></script>
+<script src="js/hub3.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/online_config.js"></script>
+<script src="js/online.js"></script>
+</body>
+</html>
