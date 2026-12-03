@@ -317,7 +317,7 @@ function tipoRodada(estagio, r) {
   if (r === 7) return 'pve';
   return 'pvp';
 }
-const rodadasNoEstagio = (estagio) => (estagio === 1 ? 3 : 7);
+function rodadasNoEstagio(estagio) { return estagio === 1 ? 3 : 7; }
 
 // Ondas de Pokémon selvagens: [linha, estrela, coluna 0-6, fileira 0-2 (0 = fundo)]
 function ondaSelvagem(estagio, r) {

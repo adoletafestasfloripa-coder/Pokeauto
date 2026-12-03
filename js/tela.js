@@ -208,7 +208,7 @@ function renderTopo() {
   let pips = '';
   for (let r = 1; r <= rodadasNoEstagio(G.estagio); r++) {
     const cls = r < G.rodada ? 'passou' : r === G.rodada ? 'atual' : '';
-    const lider = r === 7 && G.estagio >= 2;
+    const lider = ehRodadaLider(G.estagio, r);
     pips += `<span class="pip ${cls}${lider ? ' lider' : ''}">${ico(lider ? 'insignia' : ICONE_RODADA[tipoRodada(G.estagio, r)])}</span>`;
   }
   $('estagio').innerHTML = `
@@ -874,7 +874,7 @@ function renderLobby() {
     const seq = P.seq >= 2 ? `<span class="seq v">${ico('espadas')}${P.seq}</span>` : P.seq <= -2 ? `<span class="seq d">${ico('vida')}${-P.seq}</span>` : '';
     r.innerHTML = `<img class="pix av" src="${retratoURL(P.avatar)}" alt="">
       <div class="tr-m"><div class="tr-n"><b>${P.nome}</b>${seq}${P.insignias && P.insignias.length ? `<span class="tr-ins">${ico('insignia')}${P.insignias.length}</span>` : ''}</div>
-      <div class="tr-hp"><i style="width:${Math.max(0, P.hp)}%"></i></div></div>
+      <div class="tr-hp"><i style="width:${Math.max(0, P.hp) / (P.hpMax || VIDA_INICIAL) * 100}%"></i></div></div>
       <div class="tr-v">${P.vivo ? P.hp : P.colocacao + 'º'}</div>`;
     dica(r, () => {
       const time = pecasNoTabuleiro(P).map(e => e.p);
@@ -971,7 +971,7 @@ function renderAcoes() {
   bT.classList.toggle('b-ouro', P.travada);
   const bL = $('bLutar');
   bL.disabled = !(emPrep() || emLuta());
-  bL.textContent = emLuta() ? 'Pular luta' : G.tipo === 'pve' ? 'Enfrentar selvagens!' : 'Lutar!';
+  bL.textContent = emLuta() ? 'Pular luta' : liderDaRodada() ? `Desafiar ${liderDaRodada().nome}!` : G.tipo === 'pve' ? (G.modo === 'liga' && G.estagio >= 2 ? 'Enfrentar treinador!' : 'Enfrentar selvagens!') : 'Lutar!';
   bL.classList.toggle('pular', emLuta());
 }
 

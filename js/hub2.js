@@ -127,7 +127,7 @@ const DESAFIOS = [
   { id: 'bolso', nome: 'Bolso Cheio', ico: 'ouro', desc: 'Todos começam com 10 de ouro e os juros vão até +7 por rodada.' },
   { id: 'fogo', nome: 'Coração de Fogo', ico: 'fogo', tipos: ['fogo', 'dragao', 'voador'], desc: 'Só Pokémon dos tipos Fogo, Dragão e Voador aparecem na loja.' },
   { id: 'itens', nome: 'Chuva de Itens', ico: 'faixa+restos', desc: 'Todos começam com 3 componentes e o carrossel só tem itens completos.' },
-  { id: 'turbo', nome: 'Turbo', ico: 'xp', desc: 'O XP custa só 2 de ouro: suba de nível muito mais rápido.' },
+  { id: 'turbo', nome: 'Nível Relâmpago', ico: 'xp', desc: 'O XP custa só 2 de ouro: suba de nível muito mais rápido.' },
   { id: 'mente', nome: 'Mente Afiada', ico: 'psiquico', tipos: ['psiquico', 'fantasma', 'veneno'], desc: 'Só Pokémon dos tipos Psíquico, Fantasma e Veneno aparecem na loja.' },
 ];
 const semanaAtual = () => Math.floor((Date.now() - INICIO_TEMPORADAS) / (7 * DIA_MS));
@@ -548,7 +548,7 @@ function abrirPokedex() {
 
 function abrirHistorico() {
   const p = prepararNovidades(perfilAtual());
-  const nomeModo = { normal: 'Contra bots', ranqueada: 'Ranqueada', desafio: 'Desafio' };
+  const nomeModo = { normal: 'Contra bots', ranqueada: 'Ranqueada', desafio: 'Desafio', turbo: 'Turbo', liga: 'Liga dos Ginásios', dupla: 'Dupla' };
   const linhas = p.historico.map((h, i) => {
     const d = new Date(h.quando);
     const time = h.time.map(x => `<span class="hi-poke ${x.shiny ? 'shiny' : ''}"><img class="pix" src="${retratoURL(LINHAS[x.lk].formas[x.star - 1][0])}" alt=""><i class="st st${x.star}">${estrelas(x.star)}</i></span>`).join('');

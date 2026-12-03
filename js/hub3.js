@@ -66,7 +66,7 @@ function escolherModoJogo(p) {
 }
 const DICAS_CARREGAR = ['Pokémon diferentes do mesmo tipo ativam sinergias.', 'Três cópias iguais evoluem: 1★ → 2★ → 3★.', 'Guarde ouro: cada 10 rende 1 de juros por rodada.',
   'No carrossel, quem tem menos vida escolhe primeiro.', 'Dê uma Megapedra a um 3★ para ele Mega Evoluir.', 'Lendários já chegam com 2★.', 'Os Líderes de Ginásio aparecem na rodada X-7.'];
-function carregarContraBots(p, parc) {
+function carregarContraBots(p, parc, modo = 'normal') {
   tocar('enviar');
   abrirModal(`
     <div class="jm-carregando">
@@ -89,7 +89,7 @@ function carregarContraBots(p, parc) {
       fecharModal();
       clearInterval(MENU.vida);
       esconderTelas();
-      comecarPartida('normal');
+      comecarPartida(modo);
       G.eu.nome = p.nome;
       G.eu.avatar = p.avatar;
       renderTudo();

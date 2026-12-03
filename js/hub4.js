@@ -116,6 +116,7 @@ function montarHub5(t, p) {
     ['m-tutorial', 'Tutorial', '#mTutorial'], ['m-opcoes', 'Opções', '#mSom'], ['m-creditos', 'Créditos', '#mCreditos'],
   ];
   const eventos = [
+    { cor: '#c060ff', ico: 'insignia', rot: `Atualização ${typeof VERSAO_JOGO !== 'undefined' ? VERSAO_JOGO.n : ''}`, t: 'Três modos novos!', d: 'Turbo, Liga dos Ginásios e Dupla. Veja tudo o que entrou.', ir: () => abrirNotas() },
     { cor: '#e2384e', ico: D.ico || 'm-desafio', rot: `Desafio da semana · ${diasFimSemana()}d`, t: D.nome, d: D.desc || 'Top 4 ganha moldura e 150 Fichas', ir: () => clicar('#mDesafio') },
     { cor: '#ffb020', ico: 'm-temporada', rot: `Temporada ${T.n} · termina em ${T.dias}d`, t: liberada ? liga.nome : 'Treinamento', d: liberada ? `${p.pdl || 0} pontos de liga` : `${p.partidas}/${PARTIDAS_PARA_RANQUEADA} partidas para a Ranqueada`, ir: () => clicar('#mRank') },
     { cor: '#c060ff', ico: 'megapedra', rot: 'Novidade', t: 'Mega Evolução', d: 'Dê uma Megapedra a um Pokémon 3★ e veja ele Mega Evoluir.', ir: () => clicar('#mComo') },
@@ -179,7 +180,7 @@ function montarHub5(t, p) {
         <button class="h5-modo" id="h5Modo" title="Escolher o modo">▾</button>
         <div class="h5-modos" id="h5Modos">${MODOS_HUB.map(x => {
           const bloq = x.id === 'ranqueada' && !liberada;
-          return `<button data-m="${x.id}" class="${x.id === modo.id ? 'on' : ''} ${bloq ? 'bloq' : ''}"><b>${x.nome}${bloq ? ` ${ico('cadeado')}` : ''}</b><span>${bloq ? `Libera com ${PARTIDAS_PARA_RANQUEADA} partidas (${p.partidas}/${PARTIDAS_PARA_RANQUEADA})` : x.d}</span></button>`;
+          return `<button data-m="${x.id}" class="${x.id === modo.id ? 'on' : ''} ${bloq ? 'bloq' : ''}"><b>${x.nome}${bloq ? ` ${ico('cadeado')}` : ''}${x.novo ? ' <em class="h5-novo">Novo</em>' : ''}</b><span>${bloq ? `Libera com ${PARTIDAS_PARA_RANQUEADA} partidas (${p.partidas}/${PARTIDAS_PARA_RANQUEADA})` : x.d}</span></button>`;
         }).join('')}</div>
       </div>
       </div>
@@ -206,7 +207,7 @@ function montarHub5(t, p) {
     modosEl.classList.remove('aberto');
     tocar('selecionar');
   });
-  t.querySelector('#h5Jogar').onclick = () => { const md = MODOS_HUB.find(x => x.id === lerModoHub()) || MODOS_HUB[0]; clicar(md.alvo); };
+  t.querySelector('#h5Jogar').onclick = () => { const md = MODOS_HUB.find(x => x.id === lerModoHub()) || MODOS_HUB[0]; if (md.ir) { tocar('abrir'); md.ir(p); } else clicar(md.alvo); };
   const avisosEl = t.querySelector('#h5Avisos');
   t.querySelector('#h5Sino').onclick = (e) => { e.stopPropagation(); tocar('clique'); avisosEl.classList.toggle('aberto'); };
   avisosEl.querySelectorAll('button').forEach(b => b.onclick = () => { avisosEl.classList.remove('aberto'); avisos[+b.dataset.i].ir(); });

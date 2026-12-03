@@ -59,7 +59,7 @@ function escolherAumento(P, id) {
   if (id === 'mochila') for (let k = 0; k < 3; k++) P.itens.push(componenteAleatorio());
   if (id === 'placas') { P.itens.push(placaAleatoria()); P.itens.push(placaAleatoria()); }
   if (id === 'presente') P.itens.push(itemCompletoAleatorio());
-  if (id === 'pocao') P.hp = Math.min(VIDA_INICIAL, P.hp + 25);
+  if (id === 'pocao') P.hp = Math.min(P.hpMax || VIDA_INICIAL, P.hp + 25);
   if (id === 'mapa') P.gratis = 1;
   if (id === 'brilho') {
     const cands = LINHA_KEYS.filter(k => [2, 3].includes(LINHAS[k].custo) && G.pool[k] > 0);
@@ -136,7 +136,9 @@ const LIDERES = [
 // ícones das insígnias (uma cor por líder) e o genérico dourado
 ICONES.insignia = desenharIcone(['#ffd84a'], SIMBOLOS.insignia);
 LIDERES.forEach(L => { ICONES['ins-' + L.id] = desenharIcone([L.cor], SIMBOLOS.insignia); });
-const liderDaRodada = () => (G.estagio >= 2 && G.rodada === 7 ? LIDERES[Math.min(G.estagio - 2, LIDERES.length - 1)] : null);
+// rodada do líder: a última do estágio (os modos novos trocam estas duas funções)
+function ehRodadaLider(estagio, r) { return estagio >= 2 && r === 7; }
+function liderDaRodada() { return ehRodadaLider(G.estagio, G.rodada) ? LIDERES[Math.min(G.estagio - 2, 5)] : null; }
 
 // Time do líder: cresce e fica mais forte a cada estágio
 function timeDoLider(L, estagio) {
