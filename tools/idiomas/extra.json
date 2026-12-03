@@ -766,5 +766,41 @@
   "ru": "Готовые задания: #",
   "zh-Hans": "可完成任务：#",
   "zh-Hant": "可完成任務：#"
+ },
+ "Do Passe": {
+  "en": "From the Pass",
+  "es": "Del Pase",
+  "fr": "Du Passe",
+  "de": "Aus dem Pass",
+  "it": "Dal Pass",
+  "ja": "パス報酬",
+  "ko": "패스 보상",
+  "ru": "Из пропуска",
+  "zh-Hans": "通行证奖励",
+  "zh-Hant": "通行證獎勵"
+ },
+ "Na coleção": {
+  "en": "In collection",
+  "es": "En la colección",
+  "fr": "Dans la collection",
+  "de": "In der Sammlung",
+  "it": "Nella collezione",
+  "ja": "所持済み",
+  "ko": "보유 중",
+  "ru": "В коллекции",
+  "zh-Hans": "已拥有",
+  "zh-Hant": "已擁有"
+ },
+ "Clique para ver de novo": {
+  "en": "Click to watch again",
+  "es": "Haz clic para verlo otra vez",
+  "fr": "Cliquez pour revoir",
+  "de": "Klicken zum erneuten Ansehen",
+  "it": "Clicca per rivederlo",
+  "ja": "クリックでもう一度",
+  "ko": "클릭해서 다시 보기",
+  "ru": "Нажмите, чтобы посмотреть снова",
+  "zh-Hans": "点击再看一次",
+  "zh-Hant": "點擊再看一次"
  }
 }

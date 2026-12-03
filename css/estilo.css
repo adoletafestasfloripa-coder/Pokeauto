@@ -2762,3 +2762,58 @@ a.mn3-red { text-decoration: none; }
 .h5-jogar { min-width: 300px; height: 86px; }
 .h5-modos { left: auto; right: 0; transform: none; bottom: 100px; }
 .hub5 .mn3-legal { z-index: 21; bottom: 6px; left: 30%; right: 30%; font-size: 10px; }
+
+/* ===== Loja de cosméticos v2 ===== */
+.lj-prev { flex-shrink: 0; }
+.lj-grade { grid-auto-rows: max-content; }
+.lj-parc .spr { bottom: 18px; transform: translate(-50%, 0) scale(2); transform-origin: 50% 100%; }
+.lj-parc .sombra { bottom: 12px; }
+.lj-banco .spr { bottom: 12px; transform: translate(-50%, 0) scale(1.6); transform-origin: 50% 100%; }
+.lj2 .lj-aba { display: inline-flex; align-items: center; gap: 8px; }
+.lj2-cont { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: rgba(0,0,0,.28); color: inherit; opacity: .85; }
+.lj-aba.on .lj2-cont { background: rgba(80,40,10,.15); }
+.lj2-corpo { flex: 1; min-height: 0; display: flex; gap: 18px; }
+.lj2 .lj-grade { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.lj2 .lj-item { --rc: #9aa4b8; cursor: pointer; border-top: 6px solid var(--rc); padding-top: 18px; }
+.lj2 .lj-item.r-rara { --rc: #3a9aff; } .lj2 .lj-item.r-epica { --rc: #c060ff; } .lj2 .lj-item.r-lendaria { --rc: #ffb020; } .lj2 .lj-item.r-passe { --rc: #2ab8a0; }
+.lj2 .lj-item .lj-prev { height: 104px; }
+.lj2 .lj-item .lj-parc { background: radial-gradient(circle at 50% 78%, #fff 0, color-mix(in srgb, var(--rc) 30%, #dff0ff) 45%, color-mix(in srgb, var(--rc) 55%, #6a8ac8) 100%); }
+.lj2 .lj-item .lj-desc { display: none; }
+.lj2 .lj-item.sel { transform: translateY(-4px); box-shadow: inset 0 0 0 3px var(--rc), 0 0 0 3px #fff6c8, 0 0 22px color-mix(in srgb, var(--rc) 80%, transparent), 0 8px 0 rgba(0,0,0,.4); }
+.lj2 .lj-item.equipado.sel { box-shadow: inset 0 0 0 3px #ffd23f, 0 0 0 3px #fff6c8, 0 0 22px rgba(255,207,58,.8), 0 8px 0 rgba(0,0,0,.4); }
+.lj2-rar, .lj2-selo { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: var(--rc); white-space: nowrap; z-index: 2; }
+.lj2-selo { left: auto; right: 6px; transform: none; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #3fbf6a; color: #fff; font-size: 12px; box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.lj2-vitrine { --rc: #9aa4b8; width: 330px; flex-shrink: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(20,12,48,.9), rgba(10,6,28,.95)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rc) 70%, transparent), 0 0 28px color-mix(in srgb, var(--rc) 30%, transparent); }
+.lj2-vitrine.r-rara { --rc: #3a9aff; } .lj2-vitrine.r-epica { --rc: #c060ff; } .lj2-vitrine.r-lendaria { --rc: #ffb020; } .lj2-vitrine.r-passe { --rc: #2ab8a0; }
+.lj2-palco { position: relative; height: 250px; flex-shrink: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--rc) 55%, transparent), transparent 65%), linear-gradient(180deg, #2a2160, #140e34); }
+.lj2-raios { position: absolute; left: 50%; top: 55%; width: 520px; height: 520px; margin: -260px 0 0 -260px; opacity: .22;
+  background: repeating-conic-gradient(from 0deg, var(--rc) 0 8deg, transparent 8deg 22deg); animation: lj2Gira 24s linear infinite; mask: radial-gradient(circle, #000 20%, transparent 65%); }
+@keyframes lj2Gira { to { transform: rotate(360deg); } }
+.lj2-pedestal { position: absolute; left: 50%; bottom: 22px; width: 170px; height: 34px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--rc) 60%, #fff) 0, color-mix(in srgb, var(--rc) 40%, #1a1240) 60%, transparent 72%); box-shadow: 0 0 30px color-mix(in srgb, var(--rc) 60%, transparent); }
+.lj2-palco .lj-prev.lj2-grande { position: absolute; inset: 14px 14px 30px; width: auto; height: auto; border: 0; background: none; z-index: 1; overflow: visible; }
+.lj2-palco .lj-parc .sombra { display: none; }
+.lj2-palco .lj-parc .spr { bottom: 0; transform: translate(-50%, 0) scale(3.6); }
+.lj2-palco .lj-banco, .lj2-palco .lj-tab { inset: 26px 22px 46px; border-radius: 12px; border: 3px solid rgba(255,241,208,.8); box-shadow: 0 8px 18px rgba(0,0,0,.5); overflow: hidden; background-size: cover, cover; }
+.lj2-palco .lj-banco { background-size: 100% 100%; }
+.lj2-palco .lj-banco .spr { transform: translate(-50%, 0) scale(2.4); bottom: 14px; }
+.lj2-palco .lj-vit { inset: 20px; border-radius: 12px; cursor: pointer; overflow: hidden; color: #fff8; background: rgba(10,6,28,.5); }
+.lj2-palco .lj-mold { display: grid; place-items: center; }
+.lj2-palco .lj-mold > * { transform: scale(1.7); }
+.lj2-info { padding: 12px 18px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; flex: 1; min-height: 0; }
+.lj2-tag { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--rc); }
+.lj2-nome { font-size: 28px; font-weight: 900; color: #fff6e0; text-shadow: 0 3px 0 rgba(0,0,0,.5); line-height: 1.05; }
+.lj2-est { font-size: 12px; padding: 3px 12px; border-radius: 99px; }
+.lj2-est.eq { background: #ffd23f; color: #3a2a10; } .lj2-est.tem { background: #3fbf6a; color: #fff; } .lj2-est.passe { background: #2ab8a0; color: #fff; }
+.lj2-desc { margin: 2px 0; font-size: 13px; color: #cfc3ea; line-height: 1.35; }
+.lj2-acao { margin-top: auto; width: 100%; padding-bottom: 6px; }
+.lj2-btn { width: 100%; font-size: 20px; padding: 12px; }
+.lj2-btn .ico { width: 24px; height: 24px; }
+.lj2-dica { margin: 0; padding: 10px 16px; font-size: 11px; color: #a99bc8; background: rgba(0,0,0,.3); display: flex; gap: 8px; align-items: center; }
+.lj2-dica .ico { width: 20px; height: 20px; flex-shrink: 0; }
+.lj-parc .spr { bottom: 10px; transform: translate(-50%, 18%) scale(min(2.2, calc(100 / var(--h)))); }
+.lj2-palco .lj-parc .spr { bottom: 0; transform: translate(-50%, 16%) scale(min(3.8, calc(210 / var(--h)))); }
+.lj2-palco .lj-prev.lj2-grande.lj-banco, .lj2-palco .lj-prev.lj2-grande.lj-tab { inset: 26px 22px 46px; border: 3px solid rgba(255,241,208,.8); border-radius: 12px; overflow: hidden; background-size: 100% 100%, 100% 100%; background-repeat: no-repeat; }
+.lj2-palco .lj-prev.lj2-grande.lj-vit { inset: 20px; background: rgba(10,6,28,.5); overflow: hidden; border-radius: 12px; }
