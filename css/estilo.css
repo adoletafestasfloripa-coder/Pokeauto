@@ -2817,3 +2817,45 @@ a.mn3-red { text-decoration: none; }
 .lj2-palco .lj-parc .spr { bottom: 0; transform: translate(-50%, 16%) scale(min(3.8, calc(210 / var(--h)))); }
 .lj2-palco .lj-prev.lj2-grande.lj-banco, .lj2-palco .lj-prev.lj2-grande.lj-tab { inset: 26px 22px 46px; border: 3px solid rgba(255,241,208,.8); border-radius: 12px; overflow: hidden; background-size: 100% 100%, 100% 100%; background-repeat: no-repeat; }
 .lj2-palco .lj-prev.lj2-grande.lj-vit { inset: 20px; background: rgba(10,6,28,.5); overflow: hidden; border-radius: 12px; }
+
+/* ===== HUB v5.1: menu de botões grandes à esquerda + topo sem colisões ===== */
+.h5-topo { height: 84px; padding: 0 18px; }
+.h5-logo { height: 84px; display: flex; align-items: center; }
+.h5-logo .mn3-logo { transform: none; gap: 8px; }
+.h5-logo .mn3-logo img { width: 70px; height: 70px; }
+.h5-logo .mn3-logo .logo-txt.grande { font-size: 34px; }
+.h5-logo .mn3-logo .fita { font-size: 10px; }
+.h5-moedas { flex-direction: row; gap: 6px; }
+.h5-moeda { padding: 6px 12px 6px 6px; font-size: 15px; }
+.h5-perfil { height: 56px; }
+.h5-perfil-txt b { font-size: 14px; line-height: 1.1; } .h5-perfil-txt i { line-height: 1.1; }
+.h5-nv { margin-top: 2px; }
+.h5-col { top: 96px; max-height: calc(100% - 96px - 130px); overflow: hidden; }
+.h5-ev-txt i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; display: block; }
+
+.h5-rail { display: none !important; }
+.h5-menu { position: absolute; left: 26px; top: 104px; z-index: 20; display: flex; flex-direction: column; gap: 10px; width: 300px; }
+.h5-mb { --mc: #ffb020; position: relative; display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 18px 0 6px; border: 3px solid #1e1236; border-radius: 16px; cursor: pointer;
+  font: inherit; color: #2a1840; text-align: left; transform: skewX(-8deg);
+  background: linear-gradient(180deg, #fffaf0 0, #f6e6c4 55%, #e8d2a4 100%); box-shadow: 0 6px 0 #1e1236, 0 10px 18px rgba(0,0,0,.35);
+  animation: h5MbEntra .45s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * .05s); transition: transform .15s, box-shadow .15s; }
+.h5-mb > * { transform: skewX(8deg); }
+.h5-mb::after { content: ''; position: absolute; inset: 0; border-radius: 13px; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; transition: background-position .5s; }
+.h5-mb:hover { transform: skewX(-8deg) translateX(12px); box-shadow: 0 6px 0 #1e1236, 0 0 0 3px var(--mc), 0 10px 22px rgba(0,0,0,.4); }
+.h5-mb:hover::after { background-position: -40% 0; }
+.h5-mb:active { transform: skewX(-8deg) translate(12px, 4px); box-shadow: 0 2px 0 #1e1236; }
+.h5-mb-ico { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; border: 2.5px solid #1e1236;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--mc) 40%, #fff), var(--mc) 70%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
+.h5-mb-ico .ico { width: 34px !important; height: 34px !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+.h5-mb-n { font-size: 22px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.h5-mb .bolha { position: absolute; top: -8px; right: -8px; }
+@keyframes h5MbEntra { from { opacity: 0; transform: skewX(-8deg) translateX(-60px); } }
+.h5-atalhos { display: flex; gap: 8px; margin-top: 8px; padding-left: 4px; }
+.h5-at { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 2.5px solid #1e1236; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #4a3a8a, #2a1f5a); box-shadow: 0 4px 0 #1e1236; transition: transform .15s; }
+.h5-at .ico { width: 30px !important; height: 30px !important; }
+.h5-at:hover { transform: translateY(-3px); background: linear-gradient(180deg, #5c4aa8, #3a2c78); }
+.h5-at .bolha { position: absolute; top: -6px; right: -6px; }
+.h5-at-n { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%) translateY(4px); white-space: nowrap; padding: 4px 10px; border-radius: 8px; background: #1c1436; color: #fff;
+  font-size: 13px; font-weight: 900; box-shadow: inset 0 0 0 2px rgba(255,214,120,.4); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.h5-at:hover .h5-at-n { opacity: 1; transform: translateX(-50%); }

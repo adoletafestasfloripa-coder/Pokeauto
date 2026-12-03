@@ -106,11 +106,14 @@ function montarHub5(t, p) {
     missoesProntas && { ico: 'm-missoes', txt: `Missões prontas: ${missoesProntas}`, ir: () => t.querySelector('.h5-missoes')?.classList.add('destaque') },
   ].filter(Boolean);
 
-  // barra lateral: só ícones, o nome aparece ao passar o mouse
-  const rail = [
-    ['m-loja', 'Loja', '#mLoja'], ['m-pokedex', 'Pokédex', '#mDex'], ['m-visual', 'Coleção e perfil', '#mPerfil'], ['m-cla', 'Clã', '#mCla'],
-    ['m-salas', 'Salas', '#mSalas'], ['m-conquistas', 'Conquistas', '#mConq'], ['m-historico', 'Histórico', '#mHist'], ['m-fama', 'Hall da Fama', '#mFama'],
-    null, ['m-como', 'Como jogar', '#mComo'], ['m-tutorial', 'Tutorial', '#mTutorial'], ['m-opcoes', 'Opções', '#mSom'], ['m-creditos', 'Créditos', '#mCreditos'],
+  // menu da esquerda (estilo lista de botões grandes) + atalhos pequenos embaixo
+  const menu = [
+    ['m-loja', 'Loja', '#mLoja', '#ffb020'], ['m-visual', 'Coleção', '#mPerfil', '#b06aff'], ['m-pokedex', 'Pokédex', '#mDex', '#ff5a5a'],
+    ['m-cla', 'Clã', '#mCla', '#3d8bfd'], ['m-salas', 'Salas', '#mSalas', '#2fc28a'], ['m-conquistas', 'Conquistas', '#mConq', '#ff8a3a'],
+  ];
+  const atalhos = [
+    ['m-historico', 'Histórico', '#mHist'], ['m-fama', 'Hall da Fama', '#mFama'], ['m-como', 'Como jogar', '#mComo'],
+    ['m-tutorial', 'Tutorial', '#mTutorial'], ['m-opcoes', 'Opções', '#mSom'], ['m-creditos', 'Créditos', '#mCreditos'],
   ];
   const eventos = [
     { cor: '#e2384e', ico: D.ico || 'm-desafio', rot: `Desafio da semana · ${diasFimSemana()}d`, t: D.nome, d: D.desc || 'Top 4 ganha moldura e 150 Fichas', ir: () => clicar('#mDesafio') },
@@ -148,7 +151,10 @@ function montarHub5(t, p) {
         </div>
       </div>
     </div>
-    <nav class="h5-rail">${rail.map(x => x ? `<button class="h5-rail-b" data-alvo="${x[2]}" title="${x[1]}">${ico(x[0])}<span class="h5-rail-n">${x[1]}</span>${bolhaDe(x[2]) ? `<b class="bolha">${bolhaDe(x[2])}</b>` : ''}</button>` : '<i class="h5-rail-sep"></i>').join('')}</nav>
+    <nav class="h5-menu">
+      ${menu.map((x, i) => `<button class="h5-mb" data-alvo="${x[2]}" style="--mc:${x[3]};--i:${i}"><span class="h5-mb-ico">${ico(x[0])}</span><span class="h5-mb-n">${x[1]}</span>${bolhaDe(x[2]) ? `<b class="bolha">${bolhaDe(x[2])}</b>` : ''}</button>`).join('')}
+      <div class="h5-atalhos">${atalhos.map(x => `<button class="h5-at" data-alvo="${x[2]}" title="${x[1]}">${ico(x[0])}<span class="h5-at-n">${x[1]}</span>${bolhaDe(x[2]) ? `<b class="bolha">${bolhaDe(x[2])}</b>` : ''}</button>`).join('')}</div>
+    </nav>
     <aside class="h5-col">
       <div class="h5-eventos">
         <div class="h5-ev-trilho">${eventos.map((e, i) => `<button class="h5-ev ${i ? '' : 'on'}" data-i="${i}" style="--ec:${e.cor}"><div class="h5-ev-ico">${ico(e.ico, 'ico-g')}</div><div class="h5-ev-txt"><i>${e.rot}</i><b>${e.t}</b><span>${e.d}</span></div></button>`).join('')}</div>
@@ -185,7 +191,7 @@ function montarHub5(t, p) {
   const selo = t.querySelector('.mn4-topo .ct-selo'); if (selo) t.querySelector('.h5-slot-selo').appendChild(selo);
 
   // ações
-  t.querySelectorAll('.h5-rail-b').forEach(b => b.onclick = () => { tocar('abrir'); clicar(b.dataset.alvo); });
+  t.querySelectorAll('.h5-mb, .h5-at').forEach(b => b.onclick = () => { tocar('abrir'); clicar(b.dataset.alvo); });
   t.querySelector('#h5Perfil').onclick = () => clicar('#mPerfil');
   t.querySelector('#h5Passe').onclick = () => clicar('#mPasse');
   t.querySelector('#h5Cla').onclick = () => { tocar('abrir'); clicar('#mCla'); };
