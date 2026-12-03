@@ -116,6 +116,17 @@ function camadasViridianHD(hora, semMesa) {
     { prof: 0.24, cls: 'hd-meio', d: (P) => {
       const r = hdRnd(31);
       for (let x = 0; x < W; x++) { const y = 278 + Math.sin(x / 50) * 4; P.ret(x, y, 1, 82, hdTomDe(R('grama', 0.3), 0.25, x, Math.round(y))); }
+      // patamar de pedra: o fundo do bosque fica num nível mais alto que a clareira
+      const pdM = R('pedra', 0.22), grM = R('grama', 0.18), topoM = (x) => 258 + Math.sin(x / 37) * 2 + Math.sin(x / 13) * 0.8;
+      for (let x = 0; x < W; x++) { const t = Math.round(topoM(x)); for (let y = t - 30; y < t; y++) P.px(x, y, hdTomDe(grM, 0.3 + (hdRuido(x / 6, y / 4, 34) - 0.5) * 0.3, x, y)); }
+      P.rocha(0, 350, topoM, () => 294, pdM, 33, { grama: grM, bloco: 9, blocoY: 6 });
+      P.rocha(430, W, topoM, () => 294, pdM, 34, { grama: grM, bloco: 9, blocoY: 6 });
+      for (let k = 0; k < 7; k++) {   // escada no meio
+        const y0 = 258 + k * 5, x0 = 350 - k * 2.5, w = 80 + k * 5;
+        P.ret(x0, y0, w, 5, (x, y) => hdTomDe(pdM, (y - y0) < 1 ? 0.82 : 0.42 - (y - y0) * 0.04 + (hdHash(x >> 2, k, 3) - 0.5) * 0.1, x, y));
+        P.ret(x0 - 2, y0, 3, 5, pdM[1]); P.ret(x0 + w - 1, y0, 3, 5, pdM[1]);
+      }
+      [[346, 254], [434, 254]].forEach(([x, b]) => hdLanterna(P, x, b, 0.7, pdM, true, hora));
       [[40, 18], [150, 22], [255, 16], [520, 20], [600, 24]].forEach(([x, w], k) => virTronco(P, x + r() * 10, 292, -20, w, cascaL, R('grama', 0.3), 300 + k));
       for (let k = 0; k < 9; k++) virCopa(P, k * 80 + r() * 30, 14 + r() * 30, 64, 40, folhasL, 330 + k, 0.02);
       for (let k = 0; k < 14; k++) P.massa(k * 48 + r() * 20, 288, 26 + r() * 14, 14, R('verde', 0.28), { seed: 360 + k, rug: 0.5, tufo: 3 });
@@ -196,6 +207,11 @@ function camadasViridianHD(hora, semMesa) {
 function musgoDe(hora) { return ['#1a3a1a', '#2a5a2a', '#3a7a32', '#5a9a3a', '#8ac050'].map(c => virTom(c, hora)); }
 
 const VIR_CACHE = {};
+// Pokémon selvagens em profundidades diferentes (menores e mais apagados quanto mais longe)
+const VIR_NPCS = {
+  longe: [[43, 16, 72.2, 1.6, 0], [10, 27, 72.6, 1.5, 2], [16, 76, 71.8, 1.6, 6], [69, 88, 72.4, 1.6, 0]],
+  meio: [[1, 89, 85, 2.2, 6], [11, 41, 84, 2, 0]],
+};
 cenaHubHD = function (hora = horaReal(), atores = '', o = {}) {
   const semMesa = !!o.semMesa;
   const camadas = camadasViridianHD(hora, semMesa);
@@ -205,7 +221,9 @@ cenaHubHD = function (hora = horaReal(), atores = '', o = {}) {
     const k = hora + ':' + i + ':' + (semMesa ? 1 : 0);
     if (!VIR_CACHE[k]) { const P = hdPintor(HUB_W, HUB_H); L.d(P); VIR_CACHE[k] = P.url(); }
     let extra = '';
-    if (i === 4) extra = `<div class="vir-riacho" style="left:${pct(486, HUB_W)};top:${pct(286, HUB_H)};width:${pct(70, HUB_W)};height:${pct(20, HUB_H)}"></div>`;
+    if (i === 3) extra = `<div class="cl-atores vir-fundo">${VIR_NPCS.longe.map(([id, x, y, esc, row]) => `<div class="cl-ator vir-npc" style="left:${x}%;top:${y}%;--esc:${esc}"><div class="sombra"></div>${spriteHTML(id, 'Idle', row)}</div>`).join('')}</div>`;
+    if (i === 4) extra = `<div class="cl-atores vir-meio">${VIR_NPCS.meio.map(([id, x, y, esc, row]) => `<div class="cl-ator vir-npc" style="left:${x}%;top:${y}%;--esc:${esc}"><div class="sombra"></div>${spriteHTML(id, 'Idle', row)}</div>`).join('')}</div>`;
+    if (i === 4) extra += `<div class="vir-riacho" style="left:${pct(486, HUB_W)};top:${pct(286, HUB_H)};width:${pct(70, HUB_W)};height:${pct(20, HUB_H)}"></div>`;
     if (i === 5) extra = `<div class="cl-atores">${atores}</div>`;
     return `<div class="pg-l hd-l ${L.cls || ''}" data-prof="${L.prof}" style="background-image:url(${VIR_CACHE[k]})">${extra}</div>`;
   });

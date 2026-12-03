@@ -2859,3 +2859,70 @@ a.mn3-red { text-decoration: none; }
 .h5-at-n { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%) translateY(4px); white-space: nowrap; padding: 4px 10px; border-radius: 8px; background: #1c1436; color: #fff;
   font-size: 13px; font-weight: 900; box-shadow: inset 0 0 0 2px rgba(255,214,120,.4); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
 .h5-at:hover .h5-at-n { opacity: 1; transform: translateX(-50%); }
+
+/* ===== Pedestais do parceiro ===== */
+.ped { position: absolute; left: 50%; bottom: -22px; width: 84px; height: 60px; transform: translateX(-50%); background-size: 100% 100%; image-rendering: pixelated; pointer-events: none; z-index: 0; }
+.parceiro-arena.com-ped .sombra { display: none; }
+.parceiro-arena.com-ped .spr { bottom: 20px; z-index: 1; }
+.parceiro-arena.ped-nuvem .ped, .lj-ped.ped-nuvem .ped { animation: pedFlutua 3s ease-in-out infinite; }
+.parceiro-arena.ped-nuvem .spr { animation: spr var(--dur) steps(var(--f)) infinite, pedFlutuaSpr 3s ease-in-out infinite; }
+.parceiro-arena.ped-folha .ped { animation: pedBoia 4s ease-in-out infinite; }
+@keyframes pedFlutua { 50% { transform: translateX(-50%) translateY(-5px); } }
+@keyframes pedFlutuaSpr { 50% { margin-bottom: 5px; } }
+@keyframes pedBoia { 50% { transform: translateX(-50%) rotate(1.5deg); } }
+.ped-fx { position: absolute; left: 50%; bottom: 0; width: 84px; height: 60px; transform: translateX(-50%); pointer-events: none; z-index: 2; }
+.ped-fx i { position: absolute; width: 3px; height: 3px; border-radius: 1px; bottom: 10px; animation: pedSobe 2.4s linear infinite; }
+.ped-fx i:nth-child(1) { left: 22%; animation-delay: -.4s; } .ped-fx i:nth-child(2) { left: 48%; animation-delay: -1.2s; } .ped-fx i:nth-child(3) { left: 72%; animation-delay: -2s; } .ped-fx i:nth-child(4) { left: 36%; animation-delay: -.8s; }
+.ped-fx.brasas i { background: #ffb04a; box-shadow: 0 0 6px #ff7a1a; }
+.ped-fx.brilhos i { background: #fff; box-shadow: 0 0 6px #bfe8ff; border-radius: 50%; }
+@keyframes pedSobe { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
+.ped-fx.runas { bottom: -22px; background: radial-gradient(ellipse 45% 22% at 50% 30%, rgba(90,230,255,.5), transparent 70%); animation: pedRunas 2.2s ease-in-out infinite; }
+@keyframes pedRunas { 50% { opacity: .3; } }
+.parceiro-arena.ped-celeste .ped { filter: drop-shadow(0 0 6px rgba(180,220,255,.7)); }
+/* loja */
+.lj-prev.lj-ped { display: grid; place-items: end center; background: radial-gradient(ellipse at 50% 80%, #fff 0, color-mix(in srgb, var(--rc, #9aa4b8) 30%, #dff0ff) 45%, color-mix(in srgb, var(--rc, #9aa4b8) 55%, #6a8ac8) 100%); }
+.ped-palco { position: relative; width: 84px; height: 100%; }
+.ped-palco .ped { bottom: 4px; }
+.ped-palco .ped-fx { bottom: 26px; }
+.ped-palco .spr { left: 50%; top: auto; bottom: 34px; transform: translate(-50%, 18%) scale(min(1.8, calc(70 / var(--h)))); transform-origin: 50% 100%; z-index: 1; }
+.lj2-palco .lj-prev.lj2-grande.lj-ped { background: none; }
+.lj2-palco .ped-palco { transform: scale(2); transform-origin: 50% 100%; margin-bottom: 10px; }
+.lj-tab-carregando { display: grid; place-items: center; background: linear-gradient(180deg, #2e2860, #181338) !important; }
+.lj-tab-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #ffd36a; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ===== Estilos de vitória novos ===== */
+.vt2-petala { top: -12px; width: 10px; height: 7px; border-radius: 70% 0 70% 0; background: var(--cor); animation: vt2Petala 2.4s linear forwards; }
+@keyframes vt2Petala { to { transform: translate(var(--dx), calc(var(--alt, 560px))) rotate(720deg); opacity: .2; } }
+.pequeno .vt2-petala { --alt: 180px; }
+.vt2-bolha { bottom: -30px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 12%, rgba(180,230,255,.25) 30%, rgba(160,200,255,.12) 60%, rgba(255,160,255,.5) 100%); box-shadow: inset 0 0 4px rgba(255,255,255,.6); animation: vt2Bolha 2.2s ease-out forwards; }
+@keyframes vt2Bolha { 80% { opacity: 1; transform: translateY(calc(var(--alt, 480px) * -1)) scale(1); } 100% { opacity: 0; transform: translateY(calc(var(--alt, 480px) * -1.05)) scale(1.6); } }
+.pequeno .vt2-bolha { --alt: 150px; }
+.vt2-txt { font-style: normal; font-weight: 900; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.vt2-sobe { bottom: -30px; animation: vt2Sobe 2.4s ease-out forwards; }
+@keyframes vt2Sobe { 0% { transform: translateY(0) scale(.4); opacity: 0; } 15% { opacity: 1; transform: translateY(-40px) scale(1); } 100% { transform: translateY(calc(var(--alt, 500px) * -1)) scale(1.1); opacity: 0; } }
+.pequeno .vt2-sobe { --alt: 160px; }
+.vt2-danca { animation-name: vt2Sobe, vt2Danca; animation-duration: 2.4s, .5s; animation-iteration-count: 1, infinite; animation-direction: normal, alternate; }
+@keyframes vt2Danca { to { margin-left: 14px; } }
+.vt2-moeda { top: -24px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6b0, #ffd23f 45%, #c08a10); box-shadow: inset 0 0 0 2px #8a5a08; animation: vt2Moeda 1.4s cubic-bezier(.5,0,.8,.6) forwards; }
+@keyframes vt2Moeda { 70% { transform: translateY(var(--alt, 420px)) scaleX(.3); } 85% { transform: translateY(calc(var(--alt, 420px) - 40px)) scaleX(1); } 100% { transform: translateY(var(--alt, 420px)) scaleX(.4); opacity: 0; } }
+.pequeno .vt2-moeda { --alt: 120px; width: 12px; height: 12px; }
+.vt2-floco { top: -16px; color: #eaf6ff; text-shadow: 0 0 6px #9ad8ff; animation: vt2Petala 2.6s linear forwards; }
+.pequeno .vt2-floco { --alt: 180px; }
+.vt2-chama { bottom: -10px; width: 46px; height: 0; margin-left: -23px; border-radius: 50% 50% 20% 20%; background: linear-gradient(0deg, #ff4a1a, #ffb030 50%, rgba(255,240,140,.0)); filter: blur(1px); box-shadow: 0 0 24px #ff6a1a; animation: vt2Chama 1.6s ease-out forwards; }
+@keyframes vt2Chama { 30% { height: 70%; } 60% { height: 55%; } 100% { height: 0; opacity: 0; } }
+.pequeno .vt2-chama { width: 20px; margin-left: -10px; }
+.vt2-aurora { left: -10%; top: 0; width: 120%; height: 45%; background: linear-gradient(90deg, transparent, rgba(90,255,180,.55), rgba(90,200,255,.5), rgba(190,120,255,.45), transparent); filter: blur(10px); border-radius: 50%; animation: vt2Aurora 3s ease-in-out forwards; }
+.vt2-aurora.b { top: 12%; height: 30%; animation-delay: .3s; opacity: 0; }
+@keyframes vt2Aurora { 0% { opacity: 0; transform: skewX(0) translateX(-8%); } 30% { opacity: 1; } 60% { transform: skewX(-18deg) translateX(6%); } 100% { opacity: 0; transform: skewX(10deg) translateX(-4%); } }
+.vt2-anel { left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 4px solid #ffe14a; box-shadow: 0 0 20px #ffd23f, inset 0 0 20px #ffd23f; animation: vt2Anel 1.4s ease-out forwards; }
+.vt2-anel.b { animation-delay: .35s; opacity: 0; border-color: #fff; }
+@keyframes vt2Anel { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(14); } }
+.pequeno .vt2-anel { animation-name: vt2AnelP; } @keyframes vt2AnelP { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(5); } }
+.vt2-raio { left: 50%; top: 50%; width: 6px; height: 50%; margin-left: -3px; transform-origin: 50% 0; background: linear-gradient(180deg, rgba(255,240,160,.9), transparent); animation: vt2Raio 2s ease-out forwards; opacity: 0; }
+@keyframes vt2Raio { 20% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ===== Menu: Pokémon em profundidades diferentes ===== */
+.vir-fundo .vir-npc { filter: blur(.5px) brightness(.8) saturate(.75); pointer-events: none; }
+.vir-meio .vir-npc { filter: brightness(.92) saturate(.9); pointer-events: none; }
+.vir-npc .sombra { opacity: .5; }

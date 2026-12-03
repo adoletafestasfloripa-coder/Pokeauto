@@ -104,6 +104,12 @@ const HDR = {
   cristalA:['#14204a', '#1e3a8a', '#2e64c8', '#4a9cf0', '#8ad4ff', '#e0f8ff'],
   cristalB:['#3a1050', '#62208a', '#9038c0', '#c060e8', '#e8a0ff', '#fff0ff'],
   cristalC:['#4a0e30', '#802050', '#c03878', '#f06aa8', '#ffaad4', '#fff0f8'],
+  sakura: ['#4a1430', '#7a2448', '#b03a66', '#e05a8a', '#f888b0', '#ffb8d0', '#ffe2ee'],
+  arenito:['#4a2a18', '#6e4024', '#94582e', '#b8743c', '#d4945a', '#ecb87e', '#fad8a8'],
+  lodo:   ['#0c140e', '#142218', '#1c3020', '#26402a', '#325234', '#44683e'],
+  musgo:  ['#0a1a12', '#12261a', '#1c3624', '#284a2e', '#365e38', '#4c7a44'],
+  marmore:['#6a6a8a', '#8c8eac', '#aeb2ca', '#ccd2e4', '#e4eaf6', '#f8fbff'],
+  nuvem:  ['#8a9ccc', '#a8b8e0', '#c8d6f0', '#e2ecfa', '#f4f8ff', '#ffffff'],
 };
 
 // ---------- o pintor ----------
@@ -268,6 +274,7 @@ function hdPintor(W, H) {
   };
 
   P.url = () => { ctx.putImageData(img, 0, 0); return cv.toDataURL(); };
+  P.fim = () => { ctx.putImageData(img, 0, 0); return cv; };
   return P;
 }
 

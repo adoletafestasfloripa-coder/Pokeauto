@@ -32,7 +32,7 @@ const PALCO = (() => {
 
   // ---------- pintura de peças (cada uma vira um canvas) ----------
   const CACHE = {};
-  const pinta = (w, h, fn) => { const P = hdPintor(w, h); fn(P); P.url(); return P.cv; };
+  const pinta = (w, h, fn) => { const P = hdPintor(w, h); fn(P); return P.fim(); };
   const peca = (k, w, h, fn) => CACHE[k] || (CACHE[k] = pinta(w, h, fn));
   const rampa = (k, hora, d) => hdRampa(HDR[k], hora, d);
 
@@ -91,6 +91,67 @@ const PALCO = (() => {
         P.ret(7, 0, 8, 5, '#2a1d2a'); P.ret(8, 1, 6, 3, '#ffd84a');
         for (let y = 22; y < 80; y += 16) P.ret(5, y, 12, 2, hdTom(cor, h));
       }),
+      sakura: (s) => peca('sak' + s + h, 84, 96, P => hdBordo(P, 42, 95, 0.95, R_('sakura'), R_('tronco'), s)),
+      salgueiro: (s) => peca('sal' + s + h, 84, 96, P => hdBordo(P, 42, 95, 0.95, R_('musgo'), R_('tronco'), s)),
+      torii: () => peca('torii' + h, 64, 56, P => {
+        const vm = R_('verm');
+        P.ret(12, 12, 6, 44, (x, y) => hdTomDe(vm, 0.7 - (x - 12) / 6 * 0.4, x, y)); P.ret(46, 12, 6, 44, (x, y) => hdTomDe(vm, 0.7 - (x - 46) / 6 * 0.4, x, y));
+        P.ret(2, 4, 60, 5, (x, y) => hdTomDe(vm, 0.75 - (y - 4) * 0.08, x, y)); P.ret(0, 2, 64, 2, '#1a1420'); P.ret(6, 15, 52, 3, vm[2]);
+        P.ret(30, 9, 4, 6, vm[3]);
+      }),
+      cacto: (s) => peca('cac' + s + h, 30, 46, P => {
+        const vd = R_('coqueiro'), r = hdRnd(s);
+        const tronco = (x0, y0, w, h0) => { P.ret(x0, y0, w, h0, (x, y) => hdTomDe(vd, 0.75 - (x - x0) / w * 0.6 + ((x - x0) % 3 === 1 ? 0.12 : 0), x, y)); P.elipse(x0 + w / 2, y0, w / 2, 2, vd[4]); };
+        tronco(11, 8, 8, 38);
+        const ya = 18 + r() * 8; tronco(3, ya - 10, 5, 12); P.ret(3, ya, 9, 4, vd[2]);
+        const yb = 14 + r() * 8; tronco(22, yb - 8, 5, 10); P.ret(18, yb, 9, 4, vd[3]);
+        if (s % 2) { P.circ(15, 7, 2, hdTom('#ff6a9a', h)); P.px(15, 6, '#ffe0f0'); }
+      }),
+      coluna: (s) => peca('col' + s + h, 26, 64, P => {
+        const ar = R_('arenito'), alt = 34 + (s % 3) * 10;
+        P.ret(4, 64 - alt, 18, alt, (x, y) => hdTomDe(ar, 0.75 - (x - 4) / 18 * 0.55 + ((x - 4) % 5 === 0 ? -0.15 : 0), x, y));
+        P.ret(1, 60, 24, 4, ar[2]); P.ret(1, 64 - alt - 3, 24, 4, ar[5]);
+        P.poly([[4, 64 - alt - 3], [12, 64 - alt - 9], [22, 64 - alt - 3]], ar[3]);
+      }),
+      nuvemP: (s) => peca('nuv' + s + h, 56, 30, P => {
+        const nv = R_('nuvem');
+        P.massa(28, 20, 24, 8, nv, { seed: s, rug: 0.35, tufo: 3, luz: 0.2 }); P.massa(20, 14, 11, 7, nv, { seed: s + 1, rug: 0.4, tufo: 3, luz: 0.3 }); P.massa(35, 13, 12, 8, nv, { seed: s + 2, rug: 0.4, tufo: 3, luz: 0.35 });
+      }),
+      // galhos que entram pelos cantos de cima da arena (camada da frente)
+      copaCanto: (tipo, neve) => peca('copa' + tipo + !!neve + h, 150, 96, P => {
+        const r = hdRnd(tipo.length * 7 + 3);
+        if (tipo === 'coqueiro') {
+          const fo = R_('coqueiro');
+          for (let k = 0; k < 6; k++) {
+            const a0 = -0.1 + k * 0.32, comp = 70 + r() * 50;
+            let px = -4, py = 4 + k * 3, ang = a0;
+            for (let i = 0; i < comp; i++) {
+              const nx = px + Math.cos(ang), ny = py + Math.sin(ang); ang += 0.006;
+              P.px(nx, ny, fo[1]); P.px(nx, ny + 1, fo[0]);
+              if (i % 3 === 0 && i > 6) { const l = 6 + (1 - i / comp) * 8; P.linha(nx, ny, nx + Math.cos(ang + 1.2) * l, ny + Math.sin(ang + 1.2) * l, fo[2 + (i % 3)], 1); P.linha(nx, ny, nx + Math.cos(ang - 1.9) * l * 0.6, ny + Math.sin(ang - 1.9) * l * 0.6, fo[3], 1); }
+              px = nx; py = ny;
+            }
+          }
+          return;
+        }
+        if (tipo === 'estalactite') {
+          const ro = R_('roxo');
+          P.ret(0, 0, 150, 10, (x, y) => hdTomDe(ro, 0.25 + hdHash(x >> 2, y >> 2, 3) * 0.2, x, y));
+          for (let k = 0; k < 9; k++) {
+            const x = 6 + k * 15 + r() * 8, hh = 20 + r() * 60 * (1 - k / 11);
+            P.poly([[x - 5, 8], [x + 5, 8], [x + r() * 2 - 1, 8 + hh]], (xx, yy) => hdTomDe(ro, 0.3 + (xx < x ? 0.25 : 0) - yy / 300, xx, yy));
+            if (k % 3 === 0) { P.circ(x, 8 + hh - 2, 2, '#9ae8ff'); P.brilho(x, 8 + hh - 2, 8, [120, 220, 255], 0.6); }
+          }
+          return;
+        }
+        const tr = R_('tronco'), fol = tipo === 'pinho' ? R_('pinho') : R_(tipo);
+        P.linha(-2, 6, 110, 26, tr[1], 5); P.linha(-2, 5, 110, 25, tr[3], 1); P.linha(50, 15, 80, 44, tr[1], 3);
+        const cachos = [[8, 6, 28, 17], [38, 12, 24, 14], [68, 20, 21, 12], [100, 27, 17, 10], [18, 30, 18, 11], [56, 36, 15, 9], [84, 46, 12, 8], [128, 32, 10, 7]];
+        cachos.forEach(([cx, cy, rx, ry], i) => {
+          P.massa(cx, cy, rx, ry, fol, { seed: 40 + i, rug: tipo === 'pinho' ? 0.6 : 0.42, tufo: 2.4, luz: -0.05 });
+          if (neve) P.massa(cx - 2, cy - ry * 0.45, rx * 0.8, ry * 0.35, R_('neve'), { seed: 60 + i, rug: 0.5, tufo: 2, luz: 0.2 });
+        });
+      }),
       bandeira: (cor) => peca('band' + cor + h, 24, 52, P => {
         P.ret(2, 0, 2, 52, '#d8d0e8'); P.circ(3, 0, 1.6, '#ffd84a');
         P.poly([[4, 3], [22, 7], [4, 17]], (x, y) => hdTomDe([hdMix(cor, '#000', 0.4), hdCor(cor), hdMix(cor, '#fff', 0.3)], 0.7 - (x - 4) / 30, x, y));
@@ -110,6 +171,7 @@ const PALCO = (() => {
   const LUGARES = {
     clareira: {
       part: { dia: 'polen', tarde: 'folhas', noite: 'vagalumes' }, npcs: [16, 19, 10, 43, 69, 25, 1, 133],
+      terraco: { z: 1.475, alt: 1.3, muro: 'pedra', topo: 'grama', escada: 1.25, sebe: [['moita', 201], ['lirios', 211], ['samambaia', 221]] }, copa: ['verde', 'bordo'],
       lados: [['bordo', 101], ['bordo', 111], ['verde', 121], ['pinho', 131], ['moita', 141], ['lanterna', 0]], ladosPerto: [['moita', 151], ['lirios', 161], ['samambaia', 171]],
       chao(X, z, x, y, hora) {
         const gr = rampa('grama', hora), te = rampa('terra', hora), q = campoQ(X, z);
@@ -164,7 +226,7 @@ const PALCO = (() => {
       },
     },
     praia: {
-      part: { dia: 'brilhos', tarde: 'brilhos', noite: 'vagalumes' }, npcs: [7, 54, 98, 120, 129, 79],
+      part: { dia: 'brilhos', tarde: 'brilhos', noite: 'vagalumes' }, npcs: [7, 54, 98, 120, 129, 79], copa: ['coqueiro', 'coqueiro'],
       lados: [['coqueiro', 101], ['coqueiro', 111], ['pedra', 121], ['guardaSol', '#ffcf3a'], ['moita', 131]], ladosPerto: [['pedra', 141], ['moita', 151]],
       chao(X, z, x, y, hora) {
         const ar = rampa('areia', hora), q = campoQ(X, z);
@@ -218,6 +280,7 @@ const PALCO = (() => {
     },
     neve: {
       part: { dia: 'neve', tarde: 'neve', noite: 'neve' }, npcs: [86, 220, 131, 87, 124],
+      terraco: { z: 1.475, alt: 1.15, muro: 'pedra', topo: 'neve', escada: 1.2, sebe: [['pedraNeve', 201], ['pinho', 211]] }, copa: ['pinho', 'pinho'], copaNeve: true,
       lados: [['pinho', 101], ['pinho', 111], ['pedraNeve', 121], ['boneco', 0]], ladosPerto: [['pedraNeve', 131]],
       chao(X, z, x, y, hora) {
         const nv = rampa('neve', hora), q = campoQ(X, z);
@@ -266,6 +329,7 @@ const PALCO = (() => {
     },
     vulcao: {
       part: { dia: 'brasas', tarde: 'brasas', noite: 'brasas' }, npcs: [4, 58, 77, 126, 74],
+      terraco: { z: 1.475, alt: 1.1, muro: 'basalto', topo: null, escada: 1.1, lava: true, sebe: [['rochaLava', 201], ['obsidiana', 211]] },
       lados: [['seca', 101], ['obsidiana', 111], ['rochaLava', 121], ['seca', 131]], ladosPerto: [['rochaLava', 141], ['obsidiana', 151]],
       chao(X, z, x, y, hora) {
         const ba = rampa('basalto', hora === 'noite' ? 'tarde' : hora), q = campoQ(X, z), la = HDR.lava.map(hdCor);
@@ -305,6 +369,7 @@ const PALCO = (() => {
     },
     caverna: {
       part: { dia: 'cristais', tarde: 'cristais', noite: 'cristais' }, npcs: [41, 74, 95, 46, 35], interno: true,
+      terraco: { z: 1.475, alt: 1.3, muro: 'roxo', topo: null, escada: 1.2, cristal: true, sebe: [['cristal', 201], ['cogBrilho', 211]] }, copa: ['estalactite', 'estalactite'],
       lados: [['cristal', 101], ['estalagmite', 111], ['estalagmite', 121], ['cogBrilho', 131]], ladosPerto: [['cristal', 141]],
       chao(X, z, x, y, hora) {
         const ro = rampa('roxo', 'dia'), q = campoQ(X, z);
@@ -374,6 +439,161 @@ const PALCO = (() => {
         return { placar: [cx, 10] };
       },
     },
+    sakura: {
+      part: { dia: 'petalas', tarde: 'petalas', noite: 'vagalumes' }, npcs: [39, 35, 113, 175, 133, 25],
+      terraco: { z: 1.475, alt: 1.3, muro: 'pedra', topo: 'grama', escada: 1.25, sebe: [['moita', 201], ['lirios', 211]] }, copa: ['sakura', 'sakura'],
+      lados: [['sakura', 101], ['sakura', 111], ['moita', 121], ['lanterna', 0]], ladosPerto: [['moita', 151], ['lirios', 161]],
+      chao(X, z, x, y, hora) {
+        const gr = rampa('grama', hora), q = campoQ(X, z);
+        const pd = pedrinhas(q, X, z, rampa('pedra', hora), x, y); if (pd) return pd;
+        let l = 0.5 + (hdFbm(X * 0.7, z * 12, 61, 3) - 0.5) * 0.5 + (q < 1 ? 0.08 : 0);
+        let c = hdTomDe(gr, l, x, y);
+        // caminho de lajotas até a escada
+        if (Math.abs(X) < 0.75 && z > 1.42) { const lj = Math.floor(z * 90) % 2; c = hdTomDe(rampa('pedra', hora), 0.62 + (lj ? -0.08 : 0.04) + (hdHash(x, y, 3) - 0.5) * 0.1, x, y); }
+        // pétalas caídas
+        if (hdHash(x, y, 31) > (q < 1 ? 0.975 : 0.94)) c = hdTom(['#ffc8dc', '#ff9ac0', '#ffe2ee'][(hdHash(x, y, 32) * 3) | 0], hora);
+        const lg = Math.pow((X - 8.4) / 2.3, 2) + Math.pow((z - 1.52) / 0.05, 2);   // lago das carpas
+        if (lg < 1) c = hdTomDe(rampa('agua', hora), 0.5 + (1 - lg) * 0.2 + (hdHash(x, y, 5) > 0.93 ? 0.3 : 0), x, y);
+        else if (lg < 1.25) c = hdTomDe(rampa('pedra', hora), 0.55, x, y);
+        return nevoa(c, hora, z);
+      },
+      objetos(P, r) {
+        P.esp([['sakura', 10], ['sakura', 20], ['verde', 30]], -11, 11, 1.56, 1.6, 18, 2.4, 3.2, { vao: 3.2 });
+        P.p('torii', 0, 0, 1.585, 3.4, { semSombra: true });
+        P.p('sakura', 81, -9.6, 1.36, 4.6); P.p('sakura', 82, 9.8, 1.3, 4.6); P.p('sakura', 83, -9.2, 1.1, 3.6); P.p('sakura', 84, 9.4, 1.08, 3.8);
+        P.p('lanterna', 0, -6.6, 1.06, 0.8, { luz: [0.5, 0.8] }); P.p('lanterna', 0, 6.7, 1.06, 0.8, { luz: [0.5, 0.8] });
+        P.esp([['moita', 5], ['lirios', 1], ['pedra', 3]], -8.4, -6.1, 1.0, 1.42, 7, 1.1, 1.7);
+        P.esp([['moita', 15], ['lirios', 9], ['pedra', 7]], 6.1, 8.4, 1.0, 1.42, 7, 1.1, 1.7);
+        P.p('moita', 31, -6.2, 0.97, 3.4); P.p('lirios', 33, -5.2, 0.969, 2.2); P.p('moita', 34, 6.3, 0.97, 3.5);
+      },
+      fundo(P, hora, w, gy) {
+        const R_ = (k, d) => rampa(k, hora, d);
+        P.grad(0, 0, w, gy + 10, (HDR.ceu[hora] || HDR.ceu.dia).slice(-6));
+        ceuAstro(P, hora, w * 0.7, gy * 0.3, w);
+        nuvensFinas(P, hora, w, gy);
+        hdMontanhas(P, gy - 2, gy * 0.3, gy * 0.5, 50, R_('monte', 0.35), 12, R_('neve', 0.25));
+        P.nevoa(gy * 0.5, gy + 4, hdTom(HD_LUZ[hora].nevoa, hora), 0.5);
+        const topo = (x) => gy * 0.45 + (hdFbm(x / 10, 2, 13, 2) - 0.5) * 5 + Math.max(0, w * 0.38 - x) * 0.8 + Math.max(0, x - w * 0.62) * 0.8;
+        P.rocha(w * 0.3, w * 0.7, topo, () => gy + 4, R_('pedra', 0.15), 13, { grama: R_('grama', 0.1), bloco: 7, blocoY: 4 });
+        hdSantuario(P, w * 0.5, Math.round(topo(w * 0.5)) + 2, 0.3, hora);
+        hdFloresta(P, gy + 2, -4, w * 0.42, [R_('sakura', 0.15), R_('sakura', 0.25), R_('verde', 0.3)], 0.5, 4.5, 5.5, 63);
+        hdFloresta(P, gy + 2, w * 0.58, w + 4, [R_('sakura', 0.15), R_('sakura', 0.25), R_('verde', 0.3)], 0.5, 4.5, 5.5, 64);
+        return {};
+      },
+    },
+    deserto: {
+      part: { dia: 'areia', tarde: 'areia', noite: 'vagalumes' }, npcs: [27, 50, 104, 111, 74, 95],
+      terraco: { z: 1.475, alt: 1.2, muro: 'arenito', topo: 'areia', escada: 1.3, sebe: [['coluna', 201], ['cacto', 211], ['pedra', 221]] },
+      lados: [['cacto', 101], ['coluna', 111], ['pedra', 121]], ladosPerto: [['pedra', 131], ['cacto', 141]],
+      chao(X, z, x, y, hora) {
+        const ar = rampa('areia', hora), q = campoQ(X, z);
+        let l = 0.55 + (hdFbm(X * 0.6, z * 9, 71, 3) - 0.5) * 0.4 + Math.sin(z * 190 + X * 0.9) * 0.05;
+        let c = hdTomDe(ar, l, x, y);
+        // piso de pedra antigo no meio da arena (lajotas rachadas, meio enterradas na areia)
+        if (q < 1.02) {
+          const u = X / 0.9, v = z * 44, cu = Math.floor(u), cv = Math.floor(v), fu = u - cu, fv = v - cv;
+          const enterrada = hdFbm(X * 0.5, z * 8, 73, 2) > 0.6;
+          if (!enterrada) c = (fu < 0.06 || fv < 0.1) ? rampa('arenito', hora)[1] : hdTomDe(rampa('arenito', hora), 0.55 + hdHash(cu, cv, 7) * 0.25 + (fu - 0.5) * 0.1, x, y);
+          if (Math.abs(q - 0.6) < 0.02) c = rampa('arenito', hora)[2];
+        }
+        return nevoa(c, hora, z, 0.3);
+      },
+      objetos(P, r) {
+        P.esp([['coluna', 1], ['coluna', 2], ['cacto', 3]], -11, 11, 1.55, 1.6, 16, 1.8, 2.6, { vao: 3 });
+        P.p('coluna', 61, -2.6, 1.45, 1.5); P.p('coluna', 62, 2.6, 1.45, 1.5);
+        P.p('cacto', 71, -9.4, 1.3, 2.6); P.p('cacto', 72, 9.6, 1.22, 2.8); P.p('coluna', 73, -8.8, 1.08, 2); P.p('coluna', 74, 8.6, 1.36, 2.1);
+        P.esp([['pedra', 11], ['cacto', 12]], -8.4, -6.2, 1.0, 1.4, 5, 1, 1.6);
+        P.esp([['pedra', 21], ['cacto', 22]], 6.2, 8.4, 1.0, 1.4, 5, 1, 1.6);
+        P.p('cacto', 31, -6.2, 0.97, 3.2); P.p('pedra', 32, 6.3, 0.968, 2.6);
+      },
+      fundo(P, hora, w, gy) {
+        const R_ = (k, d) => rampa(k, hora, d);
+        P.grad(0, 0, w, gy + 10, (HDR.ceu[hora] || HDR.ceu.dia).slice(-6));
+        ceuAstro(P, hora, w * 0.25, gy * 0.32, w);
+        P.brilho(w * 0.5, gy, w * 0.5, [255, 200, 120], hora === 'noite' ? 0.1 : 0.35, 0.4);
+        // pirâmide ao longe
+        const px = w * 0.62, pb = gy * 0.86, ph = gy * 0.62, ar = R_('arenito', 0.25);
+        P.poly([[px - ph, pb], [px, pb - ph], [px + ph, pb]], (x, y) => hdTomDe(ar, (x < px ? 0.7 : 0.35) + ((Math.floor(y) % 4) === 0 ? -0.08 : 0), x, y));
+        hdMontanhas(P, gy + 2, gy * 0.16, gy * 0.3, 40, R_('areia', 0.3), 14);
+        hdMontanhas(P, gy + 4, gy * 0.08, gy * 0.18, 26, R_('areia', 0.12), 15);
+        P.nevoa(gy * 0.6, gy + 4, hdTom('#f8dca8', hora), 0.35);
+        return {};
+      },
+    },
+    pantano: {
+      part: { dia: 'vagalumes', tarde: 'vagalumes', noite: 'vagalumes' }, npcs: [92, 93, 88, 109, 60, 23], horaFixa: 'noite',
+      terraco: { z: 1.475, alt: 1.0, muro: 'pedra', topo: 'grama', escada: 1.1, sebe: [['cogBrilho', 201], ['lirios', 211], ['seca', 221]] }, copa: ['musgo', 'musgo'],
+      lados: [['salgueiro', 101], ['seca', 111], ['cogBrilho', 121], ['lirios', 131]], ladosPerto: [['cogBrilho', 141], ['lirios', 151]],
+      chao(X, z, x, y, hora) {
+        const lo = rampa('lodo', 'dia'), q = campoQ(X, z);
+        const pd = pedrinhas(q, X, z, rampa('pedra', hora), x, y); if (pd) return pd;
+        let l = 0.45 + (hdFbm(X * 0.8, z * 12, 81, 3) - 0.5) * 0.6 + (q < 1 ? 0.1 : 0);
+        let c = hdTomDe(lo, l, x, y);
+        // poças escuras com reflexo roxo (fora da área da luta)
+        const pc = hdFbm(X * 0.45, z * 7, 83, 2);
+        if (pc > 0.6 && q > 0.98) c = hdTomDe(['#0a0a1e', '#141432', '#22204a', '#3a2e6a', '#6a4aa0'].map(hdCor), 0.3 + (pc - 0.6) * 2 + (hdHash(x, y, 2) > 0.96 ? 0.4 : 0), x, y);
+        if (q > 1.05 && hdHash(x, y, 9) > 0.992) c = hdCor('#b8ff9a');   // musgo brilhante
+        return nevoa(c, hora, z, 0.6);
+      },
+      objetos(P, r) {
+        P.esp([['salgueiro', 10], ['seca', 20], ['salgueiro', 30]], -11, 11, 1.55, 1.6, 18, 2.4, 3.2, { vao: 3 });
+        P.p('salgueiro', 81, -9.6, 1.36, 4.6); P.p('seca', 82, 9.8, 1.3, 3.6); P.p('salgueiro', 83, -9.2, 1.1, 3.8); P.p('seca', 84, 9.4, 1.08, 3);
+        P.p('lanterna', 0, -6.6, 1.06, 0.8, { luz: [0.5, 0.8], luzCor: [140, 255, 160] }); P.p('lanterna', 0, 6.7, 1.06, 0.8, { luz: [0.5, 0.8], luzCor: [140, 255, 160] });
+        P.esp([['cogBrilho', 1], ['lirios', 2]], -8.4, -6.1, 1.0, 1.42, 7, 0.9, 1.4, { extra: { luzCor: [120, 255, 170] } });
+        P.esp([['cogBrilho', 3], ['lirios', 4]], 6.1, 8.4, 1.0, 1.42, 7, 0.9, 1.4, { extra: { luzCor: [190, 140, 255] } });
+        P.p('cogBrilho', 31, -6.2, 0.97, 2.4, { luzCor: [120, 255, 170] }); P.p('lirios', 33, 6.2, 0.969, 2.4);
+      },
+      fundo(P, hora, w, gy) {
+        const R_ = (k, d) => rampa(k, 'noite', d);
+        P.grad(0, 0, w, gy + 10, ['#06060e', '#0c0e1c', '#121a2a', '#1a2634', '#243440', '#2e4448'].map(hdCor));
+        P.brilho(w * 0.7, gy * 0.25, 30, [200, 255, 210], 0.4); P.circ(w * 0.7, gy * 0.25, 6, '#e8fff0');
+        hdFloresta(P, gy + 2, -4, w + 4, [R_('musgo', 0.2), R_('musgo', 0.35)], 0.5, 5, 6, 85);
+        P.nevoa(gy * 0.45, gy + 4, hdCor('#2a4a48'), 0.65);
+        const r = hdRnd(87);
+        for (let k = 0; k < 14; k++) P.brilho(r() * w, gy * (0.5 + r() * 0.5), 3, [180, 255, 160], 0.8);
+        return {};
+      },
+    },
+    ceu: {
+      part: { dia: 'nuvens', tarde: 'nuvens', noite: 'vagalumes' }, npcs: [16, 17, 21, 83, 85, 142],
+      terraco: { z: 1.475, alt: 1.3, muro: 'marmore', topo: null, escada: 1.3, sebe: [['nuvemP', 201]] }, copa: null,
+      lados: [['nuvemP', 101], ['pilar', '#ffcf3a'], ['nuvemP', 121]], ladosPerto: [['nuvemP', 131]],
+      chao(X, z, x, y, hora) {
+        const mm = rampa('marmore', hora), nv = rampa('nuvem', hora), q = campoQ(X, z);
+        if (q < 1.08) {   // plataforma de mármore com mosaico dourado
+          const u = X / 1.1, v = z * 40, fu = u - Math.floor(u), fv = v - Math.floor(v);
+          let c = hdTomDe(mm, 0.62 + hdHash(Math.floor(u), Math.floor(v), 5) * 0.2 + (hdRuido(X * 2, z * 30, 3) - 0.5) * 0.1, x, y);
+          if (fu < 0.04 || fv < 0.06) c = mm[2];
+          if (Math.abs(q - 1.04) < 0.035 || Math.abs(q - 0.35) < 0.02) c = hdTom('#ffd84a', hora);
+          return c;
+        }
+        // fora da plataforma: mar de nuvens
+        const l = 0.55 + (hdFbm(X * 0.5, z * 9, 91, 3) - 0.5) * 0.7 - (q < 1.2 ? 0.25 : 0);
+        return nevoa(hdTomDe(nv, l, x, y), hora, z, 0.3);
+      },
+      objetos(P, r) {
+        P.esp([['nuvemP', 1], ['pilar', '#ffcf3a']], -11, 11, 1.55, 1.6, 14, 1.6, 2.6, { vao: 3.2 });
+        [[-7.2, 1.42], [7.2, 1.42], [-7.6, 1.12], [7.6, 1.12]].forEach(([X, z]) => P.p('pilar', '#ffcf3a', X, z, 1.3, { luz: [0.5, 0.97], luzCor: [255, 230, 160] }));
+        P.esp([['nuvemP', 11]], -9.5, -6.5, 1.0, 1.42, 5, 1.6, 2.6);
+        P.esp([['nuvemP', 21]], 6.5, 9.5, 1.0, 1.42, 5, 1.6, 2.6);
+        P.p('nuvemP', 31, -6.2, 0.965, 4.4); P.p('nuvemP', 32, 6.3, 0.965, 4.2);
+      },
+      fundo(P, hora, w, gy) {
+        const R_ = (k, d) => rampa(k, hora, d);
+        P.grad(0, 0, w, gy + 10, (HDR.ceu[hora] || HDR.ceu.dia));
+        ceuAstro(P, hora, w * 0.5, gy * 0.22, w);
+        // ilhas flutuando
+        [[0.18, 0.45, 22], [0.82, 0.35, 18], [0.6, 0.62, 12]].forEach(([fx, fy, rr], i) => {
+          const cx = w * fx, cy = gy * fy;
+          P.poly([[cx - rr, cy], [cx + rr, cy], [cx + rr * 0.2, cy + rr * 0.9], [cx - rr * 0.3, cy + rr * 0.7]], (x, y) => hdTomDe(R_('pedra', 0.3), 0.55 - (y - cy) / rr * 0.3 + (x < cx ? 0.1 : 0), x, y));
+          P.massa(cx, cy - 1, rr, rr * 0.25, R_('grama', 0.3), { seed: 93 + i, rug: 0.35, tufo: 2 });
+          hdBordo(P, cx - rr * 0.3, cy - 1, 0.18 + rr / 200, R_('verde', 0.3), R_('tronco', 0.3), 95 + i);
+        });
+        const nv = R_('nuvem');
+        for (let k = 0; k < 10; k++) P.massa(k * w / 9, gy - 2 + (k % 2) * 4, 22 + (k % 3) * 6, 7, nv, { seed: 97 + k, rug: 0.35, tufo: 3, luz: 0.2 });
+        return {};
+      },
+    },
   };
 
   // ---------- céu: sol/lua e nuvens finas ----------
@@ -408,31 +628,98 @@ const PALCO = (() => {
         const X = X0 + r() * (X1 - X0), z = z0 + r() * (z1 - z0);
         if (o.vao && Math.abs(X) < o.vao) continue;
         const [tipo, arg] = lista[Math.floor(r() * lista.length)];
-        p(tipo, typeof arg === 'number' ? arg + k : arg, X, z, w0 + r() * (w1 - w0), o.extra || {});
+        p(tipo, typeof arg === 'number' ? arg + (o.variedade ? k % o.variedade : k) : arg, X, z, w0 + r() * (w1 - w0), o.extra || {});
       }
     };
     L.objetos({ p, esp }, r);
+    if (L.terraco) {   // lanternas na escada do terraço
+      const e = L.terraco.escada || 1;
+      if (L.terraco.sebe) esp(L.terraco.sebe, -16, 16, L.terraco.z + 0.004, L.terraco.z + 0.016, 26, 1.1, 1.9, { variedade: 3, vao: e + 0.5, extra: L.terraco.cristal ? { luzCor: [120, 210, 255] } : {} });
+      if (!L.interno && L.terraco.muro === 'pedra') { p('lanterna', 0, -e - 0.35, L.terraco.z - 0.004, 0.75, { luz: [0.5, 0.8] }); p('lanterna', 0, e + 0.35, L.terraco.z - 0.004, 0.75, { luz: [0.5, 0.8] }); }
+    }
     // laterais largas: mais cenário dos dois lados do campo (aparece quando a arena é larga)
     if (L.lados) [[-17, -9.4], [9.4, 17]].forEach(([a, b]) => {
       esp(L.lados, a, b, 1.42, 1.6, 9, 2.4, 3.8);
       esp(L.lados, a, b, 1.0, 1.42, 7, 2, 3.2);
       if (L.ladosPerto) esp(L.ladosPerto, a + (a < 0 ? 3 : 0), b - (b > 0 ? 3 : 0), 0.975, 1.08, 3, 1.4, 2.4);
     });
+    itens.forEach(it => { it.alt = altDe(L, it.z); });
     return itens.sort((a, b) => b.z - a.z);
+  }
+
+  // Copas dos cantos: entram por cima e balançam devagar (ficam na frente de tudo)
+  function desenharCopas(g, L, cw, ch, t, pc) {
+    if (!L.copa) return;
+    [0, 1].forEach(lado => {
+      const img = pc.copaCanto(L.copa[lado], L.copaNeve);
+      const dw = Math.max(cw * 0.36, ch * 0.66), dh = dw * img.height / img.width;
+      g.save();
+      g.translate(lado ? cw : 0, -dh * 0.06);
+      if (lado) g.scale(-1, 1);
+      g.rotate(Math.sin(t * 0.8 + lado * 2) * 0.015);
+      g.drawImage(img, -dw * 0.04, 0, Math.round(dw), Math.round(dh));
+      g.restore();
+    });
   }
 
   // ---------- montar o palco ----------
   let vivo = null;
   function parar() { if (vivo) { vivo.parar(); vivo = null; } }
 
+  // ---------- terraço: o fundo do campo fica num patamar mais alto ----------
+  // Um muro de pedra (com escada no meio) separa o campo da luta do patamar
+  // de cima; tudo que fica atrás do muro é desenhado mais alto. É isso que
+  // dá a sensação de que o mapa tem profundidade e níveis.
+  const altDe = (L, z) => (L.terraco && z >= L.terraco.z ? L.terraco.alt : 0);
+  const altFundo = (L) => (L.terraco ? L.terraco.alt : 0);
+  const fr = (v) => v - Math.floor(v);
+  function corMuro(L, X, v, x, y, hora) {
+    const T = L.terraco, ramp = rampa(T.muro, hora), topo = T.topo ? rampa(T.topo, hora) : null;
+    const n = ramp.length, esc = T.escada || 0;
+    // fios de grama/neve escorrendo da beirada de cima
+    if (topo) {
+      const fio = hdHash(Math.floor(X * 14), 3, 7);
+      const desce = fio > 0.78 ? 0.12 + hdHash(Math.floor(X * 14), 5, 7) * 0.3 : 0.06 + fio * 0.06;
+      if (v > 1 - desce && !(Math.abs(X) < esc && v < 0.97)) return hdTomDe(topo, 0.45 + (v - 1 + desce) / desce * 0.45, x, y);
+    }
+    let c;
+    if (Math.abs(X) < esc) {   // escada
+      const k = v * 7, f = fr(k), borda = esc - Math.abs(X);
+      let l = f > 0.7 ? 0.78 : 0.42 - (0.7 - f) * 0.25;
+      if (borda < 0.14) l = 0.3 + (borda < 0.05 ? -0.15 : 0.1);
+      l += (hdHash(x, y, 4) - 0.5) * 0.08;
+      c = hdTomDe(ramp, l, x, y);
+    } else {                    // blocos de pedra
+      const fil = Math.floor(v * 4), off = (fil % 2) * 0.5, bx = X / 0.62 + off, cel = Math.floor(bx);
+      const fx = fr(bx), fy = fr(v * 4);
+      let l = 0.32 + hdHash(cel, fil, 11) * 0.3 + (0.5 - fx) * 0.18 + (fy - 0.5) * 0.22;
+      l -= Math.max(0, 0.3 - v) * 0.9;   // sombra no pé do muro
+      l += (hdRuido(X * 3, v * 6, 5) - 0.5) * 0.18;
+      c = (fx < 0.05 || fy < 0.08) ? ramp[0] : hdTomDe(ramp, l, x, y);
+      if (T.topo === 'grama' && hdFbm(X * 1.4, v * 3, 17, 2) > 0.62 && v > 0.15) c = hdMix(c, hdTomDe(rampa('grama', hora), 0.35, x, y), 0.55);   // musgo
+      if (T.lava && Math.abs(fr(X * 0.21 + 0.3) - 0.5) < 0.012) c = HDR.lava.map(hdCor)[3 + ((hdHash(x, y, 2) * 3) | 0)];   // lava escorrendo
+      if (T.cristal && hdHash(Math.floor(X * 3), fil, 8) > 0.93 && fy > 0.3) c = hdTomDe(HDR.cristalA.map(hdCor), 0.5 + fy * 0.4, x, y);
+    }
+    return nevoa(c, hora, T.z);
+  }
+
   // Desenha o chão (pixel a pixel, em perspectiva) e as sombras das peças
   function pintarChao(L, hora, cw, ch, itens) {
     const P = hdPintor(cw, ch);
-    const yTop = Math.max(0, Math.floor(pY(Z_FIM) * R));
+    const T = L.terraco, aF = altFundo(L);
+    const yTop = Math.max(0, Math.floor(pY(Z_FIM, aF) * R));
     for (let y = yTop; y < ch; y++) {
-      const z = zDaTela((y + 0.5) / R);
+      const sy = (y + 0.5) / R, z = zDaTela(sy);
       for (let x = 0; x < cw; x++) {
-        const X = ((x + 0.5) / R - G.cx) * z / G.Kx;
+        const sx = (x + 0.5) / R;
+        if (T && z >= T.z) {
+          const zu = sy > G.yh ? (G.K - T.alt * G.Kx) / (sy - G.yh) : 99;
+          if (zu >= T.z) { if (zu <= Z_FIM) P.px(x, y, L.chao((sx - G.cx) * zu / G.Kx, zu, x, y, hora)); continue; }
+          const v = (pY(T.z) - sy) / (T.alt * G.Kx / T.z);
+          P.px(x, y, corMuro(L, (sx - G.cx) * T.z / G.Kx, v, x, y, hora));
+          continue;
+        }
+        const X = (sx - G.cx) * z / G.Kx;
         P.px(x, y, L.chao(X, z, x, y, hora));
       }
     }
@@ -442,7 +729,7 @@ const PALCO = (() => {
     // sombra de cada peça no chão
     itens.forEach(it => {
       if (it.semSombra) return;
-      const s = G.Kx / it.z * R, bx = pX(it.X, it.z) * R, by = pY(it.z) * R;
+      const s = G.Kx / it.z * R, bx = pX(it.X, it.z) * R, by = pY(it.z, it.alt || 0) * R;
       P.elipse(bx, by, it.w * s * 0.36, Math.max(1, it.w * s * 0.1), [16, 10, 36], 0.32);
     });
     P.url();
@@ -454,7 +741,7 @@ const PALCO = (() => {
     const tab = document.getElementById('tabuleiro');
     const W = tab.clientWidth || 930, H = tab.clientHeight || 524;
     medir(W, H);
-    const L = LUGARES[temaId] || LUGARES.clareira, hora = L.interno ? 'noite' : chave;
+    const L = LUGARES[temaId] || LUGARES.clareira, hora = L.horaFixa || (L.interno ? 'noite' : chave);
     const cw = Math.round(W * R), ch = Math.round(H * R);
     const pc = pecas(L.interno ? 'dia' : hora);
     // as peças em pé
@@ -465,7 +752,7 @@ const PALCO = (() => {
     const kc = temaId + hora + cw + 'x' + ch;
     const chao = CACHE['chao' + kc] || (CACHE['chao' + kc] = pintarChao(L, hora, cw, ch, atras));
     // paisagem do horizonte
-    const gy = Math.max(30, Math.round(pY(Z_FIM) * R)), pw = Math.round(cw * 1.1);
+    const gy = Math.max(30, Math.round(pY(Z_FIM, altFundo(L)) * R)), pw = Math.round(cw * 1.1);
     const kf = 'fundo' + temaId + hora + pw + 'x' + gy;
     if (!CACHE[kf]) { const P = hdPintor(pw, gy + 12); const fx = L.fundo(P, hora, pw, gy) || {}; P.url(); CACHE[kf] = { url: P.cv.toDataURL(), fx }; }
     const F = CACHE[kf];
@@ -509,13 +796,13 @@ const PALCO = (() => {
     });
     // partículas no espaço
     const TP = { polen: ['#fff0b0', 0.25, 0.04], folhas: ['#f0883a', 0.8, 0.07], vagalumes: ['#f4ff9a', -0.1, 0.06], brilhos: ['#fff8c0', 0.2, 0.04], neve: ['#ffffff', 0.7, 0.06],
-      brasas: ['#ffb04a', -0.9, 0.05], cristais: ['#9af0ff', -0.2, 0.05], confete: ['#ffcf3a', 0.9, 0.06] }[L.part[hora] || 'polen'];
+      brasas: ['#ffb04a', -0.9, 0.05], petalas: ['#ffb0d0', 0.6, 0.06], areia: ['#f0d090', 0.15, 0.03], nuvens: ['#ffffff', -0.15, 0.05], cristais: ['#9af0ff', -0.2, 0.05], confete: ['#ffcf3a', 0.9, 0.06] }[L.part[hora] || 'polen'];
     const parts = Array.from({ length: 46 }, (_, i) => ({ X: -11 + ((i * 71) % 220) / 10, y: ((i * 29) % 60) / 10, z: 0.95 + ((i * 43) % 60) / 100, f: i * 1.7, c: L.part[hora] === 'confete' ? ['#ffcf3a', '#e2384e', '#3d8bfd', '#4cc46a', '#ffffff'][i % 5] : TP[0] }));
     const luzes = atras.filter(it => it.luz || it.luzCor || it.luzLava);
     let raf = 0, t = 0, antes = performance.now(), quadro = 0;
     const desenharPeca = (g, it, tt) => {
       const s = G.Kx / it.z * R, dw = it.w * s, dh = dw * it.img.height / it.img.width;
-      const bx = pX(it.X, it.z) * R, by = pY(it.z) * R;
+      const bx = pX(it.X, it.z) * R, by = pY(it.z, it.alt || 0) * R;
       const v = it.vento ? (Math.sin(tt * 1.6 + it.fase + it.X * 0.6) + Math.sin(tt * 3.1 + it.fase) * 0.4) * it.vento : 0;
       g.setTransform(1, 0, -v, 1, Math.round(bx), Math.round(by));
       g.drawImage(it.img, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
@@ -539,7 +826,7 @@ const PALCO = (() => {
         const s = G.Kx / it.z * R, dw = it.w * s, dh = dw * it.img.height / it.img.width;
         const [fx0, fy0] = it.luz || [0.5, 0.5], cor = it.luzCor || (it.luzLava ? [255, 110, 40] : [255, 200, 120]);
         const q = (it.luz ? 1.6 : 1.3) * dw * (0.92 + Math.sin(t * 7 + it.fase) * 0.08);
-        const bx = pX(it.X, it.z) * R - dw / 2 + dw * fx0, by = pY(it.z) * R - dh + dh * (1 - fy0) + (it.luz ? dh * 0 : 0);
+        const bx = pX(it.X, it.z) * R - dw / 2 + dw * fx0, by = pY(it.z, it.alt || 0) * R - dh + dh * (1 - fy0) + (it.luz ? dh * 0 : 0);
         x.globalAlpha = (hora === 'noite' || L.interno ? 0.8 : hora === 'tarde' ? 0.55 : 0.3);
         x.drawImage(luzCor(cor), bx - q, by - q, q * 2, q * 2);
       });
@@ -547,6 +834,7 @@ const PALCO = (() => {
       // frente: peças desfocadas e partículas
       xf.clearRect(0, 0, cw, ch);
       frente.forEach(it => desenharPeca(xf, it, t));
+      desenharCopas(xf, L, cw, ch, t, pc);
       const [, queda, tam] = TP;
       parts.forEach(p => {
         const yy = ((p.y - t * queda * 0.5) % 6 + 6) % 6;
@@ -563,7 +851,7 @@ const PALCO = (() => {
         if (n.pausa > 0) n.pausa -= dt; else { n.X += n.dir * n.vel * dt; if (n.X > n.ate || n.X < n.de) { n.X = Math.max(n.de, Math.min(n.ate, n.X)); n.dir *= -1; n.pausa = 1.5 + Math.random() * 3; } }
         const anim = n.pausa > 0 ? 'Idle' : 'Walk', row = n.pausa > 0 ? 0 : n.dir > 0 ? 2 : 6;
         const k = anim + row; if (n.chave !== k) { n.chave = k; aplicarSprite(n.spr, n.id, anim, row); }
-        n.el.style.left = pX(n.X, n.z) + 'px'; n.el.style.top = pY(n.z) + 'px';
+        n.el.style.left = pX(n.X, n.z) + 'px'; n.el.style.top = pY(n.z, altDe(L, n.z)) + 'px';
         n.el.style.setProperty('--esc', (2.2 / n.z).toFixed(2));
       });
     }
@@ -588,13 +876,14 @@ const PALCO = (() => {
     if (CACHE[k]) return CACHE[k];
     const salvo = { W: G.W, H: G.H };
     medir(w / R, h / R);
-    const L = LUGARES[temaId] || LUGARES.clareira, hr = L.interno ? 'noite' : hora, pc = pecas(L.interno ? 'dia' : hr);
+    const L = LUGARES[temaId] || LUGARES.clareira, hr = L.horaFixa || (L.interno ? 'noite' : hora), pc = pecas(L.interno ? 'dia' : hr);
     const itens = montarItens(L, pc, hdRnd(17));
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-    const gy = Math.round(pY(Z_FIM) * R), P = hdPintor(w, gy + 12); L.fundo(P, hr, w, gy); P.url();
+    const gy = Math.round(pY(Z_FIM, altFundo(L)) * R), P = hdPintor(w, gy + 12); L.fundo(P, hr, w, gy); P.url();
     g.drawImage(P.cv, 0, 0);
     g.drawImage(pintarChao(L, hr, w, h, itens.filter(i => i.z >= 0.975)), 0, 0);
-    itens.forEach(it => { const s = G.Kx / it.z * R, dw = it.w * s, dh = dw * it.img.height / it.img.width; g.drawImage(it.img, Math.round(pX(it.X, it.z) * R - dw / 2), Math.round(pY(it.z) * R - dh), Math.round(dw), Math.round(dh)); });
+    itens.forEach(it => { const s = G.Kx / it.z * R, dw = it.w * s, dh = dw * it.img.height / it.img.width; g.drawImage(it.img, Math.round(pX(it.X, it.z) * R - dw / 2), Math.round(pY(it.z, it.alt || 0) * R - dh), Math.round(dw), Math.round(dh)); });
+    desenharCopas(g, L, w, h, 0, pecas(L.interno ? 'dia' : hr));
     medir(salvo.W, salvo.H);
     return (CACHE[k] = c.toDataURL());
   }
@@ -603,7 +892,7 @@ const PALCO = (() => {
   function faixaBanco(temaId, hora = 'dia') {
     const k = 'banco' + temaId + hora;
     if (CACHE[k]) return CACHE[k];
-    const L = LUGARES[temaId] || LUGARES.clareira, hr = L.interno ? 'noite' : hora;
+    const L = LUGARES[temaId] || LUGARES.clareira, hr = L.horaFixa || (L.interno ? 'noite' : hora);
     const w = 312, P = hdPintor(w, 40); L.fundo(P, hr, w, 26); P.url();
     const c = document.createElement('canvas'); c.width = w; c.height = 34; const g = c.getContext('2d');
     g.drawImage(P.cv, 0, -4);
