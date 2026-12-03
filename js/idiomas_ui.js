@@ -29,8 +29,7 @@ abrirLogin = function (criando) {
     ligarBotaoIdioma(caixa.querySelector('#lgIdioma'));
   }
 };
-// durante a partida: ao lado do cafezinho
-// Menu, cafezinho e idioma ficam juntos numa fileira (o Menu muda de largura em cada idioma)
+// Menu e idioma ficam juntos numa fileira (o Menu muda de largura em cada idioma)
 (() => {
   const menu = document.getElementById('bPausa');
   if (!menu || document.getElementById('bIdioma')) return;

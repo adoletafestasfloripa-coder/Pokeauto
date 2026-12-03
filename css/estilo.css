@@ -2657,3 +2657,108 @@ a.mn3-red { text-decoration: none; }
 
 .hud-botoes { position: absolute; left: 318px; top: 12px; z-index: 5; display: flex; align-items: center; gap: 8px; }
 .hud-botoes #bPausa, .hud-botoes #bCafe.cafe-hud, .hud-botoes #bIdioma.idi-btn { position: static; margin: 0; }
+
+/* ===================== HUD DO HUB (v5) ===================== */
+.hub5 .mn4-esq, .hub5 .mn4-dir, .hub5 .mn4-topo, .hub5 .mn3-veu { display: none !important; }
+.hub5 { --vidro: linear-gradient(180deg, rgba(36,24,70,.86), rgba(16,10,34,.9)); --borda: inset 0 0 0 2px rgba(255,214,120,.38), 0 6px 0 rgba(6,2,16,.45); }
+.hub5 .hd-vinheta { background: radial-gradient(ellipse 80% 70% at 50% 55%, transparent 40%, rgba(6,4,16,.55) 100%); }
+/* topo */
+.h5-topo { position: absolute; left: 0; right: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 12px 18px;
+  background: linear-gradient(180deg, rgba(8,6,20,.75), transparent); animation: fmEntra .4s ease-out; }
+.h5-logo .mn3-logo { margin: 0; transform: scale(.82); transform-origin: left center; }
+.h5-temp { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; background: var(--vidro); box-shadow: var(--borda); color: #fff; font-size: 14px; }
+.h5-temp .ico { width: 24px; height: 24px; } .h5-temp i { font-style: normal; color: #ffd36a; font-weight: 900; }
+.h5-dir-topo { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.h5-sino-wrap { position: relative; }
+.h5-sino { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; font-size: 20px; background: var(--vidro); box-shadow: var(--borda); }
+.h5-sino .bolha { position: absolute; top: -4px; right: -4px; }
+.h5-avisos { position: absolute; right: 0; top: 52px; z-index: 40; width: 300px; padding: 8px; border-radius: 14px; background: #1c1436; box-shadow: inset 0 0 0 2px rgba(255,214,120,.4), 0 12px 30px rgba(0,0,0,.6);
+  display: none; flex-direction: column; gap: 4px; }
+.h5-avisos.aberto { display: flex; animation: fmEntra .2s ease-out; }
+.h5-avisos button { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 10px; background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; text-align: left; }
+.h5-avisos button:hover { background: rgba(255,207,58,.18); } .h5-avisos .ico { width: 28px; height: 28px; } .h5-avisos p { margin: 6px; color: #c8b8e8; font-size: 13px; }
+.h5-apoiar { display: flex; align-items: center; gap: 4px; padding: 4px 12px 4px 6px; border-radius: 99px; text-decoration: none; color: #ffd0d8; font-weight: 900; font-size: 13px;
+  background: rgba(255,90,106,.14); box-shadow: inset 0 0 0 2px rgba(255,138,160,.45); transition: transform .15s; }
+.h5-apoiar .ico { width: 30px; height: 30px; } .h5-apoiar:hover { transform: translateY(-2px); color: #fff; }
+.h5-perfil { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border: 0; border-radius: 99px; cursor: pointer; font: inherit; color: #fff; text-align: left; background: var(--vidro); box-shadow: var(--borda); transition: transform .15s; }
+.h5-perfil:hover { transform: translateY(-2px); }
+.h5-perfil-txt b { display: block; font-size: 15px; } .h5-perfil-txt i { display: block; font-size: 11px; font-style: normal; color: #ffd36a; }
+.h5-nv { display: flex; align-items: center; gap: 6px; margin-top: 3px; } .h5-nv span { font-size: 11px; font-weight: 900; color: #9ad0ff; }
+.h5-nv-barra { width: 90px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.45); overflow: hidden; } .h5-nv-barra i { display: block; height: 100%; background: linear-gradient(90deg, #5ab0ff, #9ae8ff); }
+.h5-moedas { display: flex; flex-direction: column; gap: 4px; }
+.h5-moeda { display: flex; align-items: center; gap: 4px; padding: 2px 12px 2px 4px; border-radius: 99px; background: var(--vidro); box-shadow: inset 0 0 0 2px rgba(255,214,120,.3); color: #fff; font-size: 14px; }
+.h5-moeda .ico { width: 22px; height: 22px; } .h5-moeda.ganhou { animation: car2Ganhou .6s 3; box-shadow: inset 0 0 0 2px #ffe36a, 0 0 16px rgba(255,207,58,.7); }
+.h5-slot-idioma .idi-btn, .h5-slot-selo .ct-selo { margin: 0; }
+/* barra lateral */
+.h5-rail { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; border-radius: 22px; background: var(--vidro); box-shadow: var(--borda); animation: fmEntra .45s ease-out; }
+.h5-rail-b { position: relative; width: 58px; height: 58px; display: grid; place-items: center; border: 0; border-radius: 16px; background: transparent; cursor: pointer; transition: background .15s, transform .15s; }
+.h5-rail-b .ico { width: 42px !important; height: 42px !important; }
+.h5-rail-b:hover { background: rgba(255,207,58,.16); transform: translateX(3px); }
+.h5-rail-b .bolha { position: absolute; top: 2px; right: 2px; }
+.h5-rail-n { position: absolute; left: 70px; top: 50%; transform: translateY(-50%) translateX(-6px); white-space: nowrap; padding: 5px 12px; border-radius: 10px; background: #1c1436; color: #fff; font-size: 14px; font-weight: 900;
+  box-shadow: inset 0 0 0 2px rgba(255,214,120,.4); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.h5-rail-b:hover .h5-rail-n { opacity: 1; transform: translateY(-50%); }
+.h5-rail-sep { height: 2px; margin: 4px 8px; border-radius: 2px; background: rgba(255,214,120,.25); }
+/* coluna direita */
+.h5-col { position: absolute; right: 16px; top: 92px; z-index: 20; width: 330px; display: flex; flex-direction: column; gap: 12px; animation: fmEntra .5s ease-out; }
+.h5-eventos { position: relative; height: 150px; border-radius: 18px; overflow: hidden; box-shadow: var(--borda); }
+.h5-ev { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px 22px; border: 0; cursor: pointer; text-align: left; color: #fff; font: inherit;
+  background: radial-gradient(ellipse at 15% 50%, color-mix(in srgb, var(--ec) 55%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--ec) 40%, #1a1030), #120a26);
+  opacity: 0; transform: translateX(30px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.h5-ev.on { opacity: 1; transform: none; pointer-events: auto; }
+.h5-ev-ico .ico { width: 70px !important; height: 70px !important; filter: drop-shadow(0 4px 0 rgba(0,0,0,.4)); }
+.h5-ev-txt i { display: block; font-size: 11px; font-weight: 900; font-style: normal; letter-spacing: 1px; text-transform: uppercase; color: color-mix(in srgb, var(--ec) 50%, #fff); }
+.h5-ev-txt b { display: block; font-size: 22px; margin: 2px 0; text-shadow: 0 2px 0 rgba(0,0,0,.4); } .h5-ev-txt span { font-size: 12px; color: #e8dcff; }
+.h5-ev-pontos { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
+.h5-ev-pontos i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; transition: width .2s; } .h5-ev-pontos i.on { width: 22px; border-radius: 4px; background: #fff; }
+.h5-cla { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: #fff; font: inherit; background: var(--vidro); box-shadow: var(--borda); transition: transform .15s; }
+.h5-cla:hover { transform: translateX(-3px); } .h5-cla b { display: block; font-size: 15px; } .h5-cla i { display: block; font-size: 12px; font-style: normal; color: #c8b8e8; margin-top: 2px; }
+.h5-cla-ico .ico { width: 40px; height: 40px; }
+.h5-missoes { padding: 12px; border-radius: 16px; background: var(--vidro); box-shadow: var(--borda); transition: box-shadow .3s; }
+.h5-missoes.destaque { box-shadow: inset 0 0 0 3px #ffe36a, 0 0 24px rgba(255,207,58,.6); }
+.h5-rot { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #ffe9b8; margin-bottom: 8px; } .h5-rot .ico { width: 22px; height: 22px; }
+.h5-mis { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 5px 0; color: #fff; font-size: 13px; }
+.h5-mis-b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: rgba(255,255,255,.1); }
+.h5-mis.feita .h5-mis-b { background: #ffcf3a; color: #3a2410; animation: car2Pulsa 1.2s infinite; } .h5-mis.pega .h5-mis-b { background: #4ac06a; color: #0a3a14; animation: none; }
+.h5-mis b { font-size: 13px; } .h5-mis > span { font-size: 12px; color: #c8b8e8; font-weight: 900; }
+.h5-barra { height: 6px; margin-top: 4px; border-radius: 3px; background: rgba(0,0,0,.4); overflow: hidden; } .h5-barra i { display: block; height: 100%; background: linear-gradient(90deg, #ffb020, #ffe36a); }
+/* embaixo */
+.h5-baixo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; padding: 16px 22px 22px;
+  background: linear-gradient(0deg, rgba(8,6,20,.8), transparent); animation: fmEntra .5s ease-out; }
+.h5-passe { justify-self: start; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border: 0; border-radius: 16px; cursor: pointer; color: #fff; font: inherit; background: var(--vidro); box-shadow: var(--borda); }
+.h5-passe-nv { display: flex; flex-direction: column; align-items: center; width: 52px; padding: 4px 0; border-radius: 12px; background: linear-gradient(180deg, #ffe36a, #ffb020); color: #3a2410; }
+.h5-passe-nv small { font-size: 10px; font-weight: 900; text-transform: uppercase; } .h5-passe-nv b { font-size: 22px; line-height: 1; }
+.h5-passe-barra { position: relative; width: 220px; height: 16px; border-radius: 8px; background: rgba(0,0,0,.45); overflow: hidden; }
+.h5-passe-barra i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #3d8bfd, #9ad0ff); }
+.h5-passe-barra span { position: relative; display: block; text-align: center; font-size: 11px; font-weight: 900; line-height: 16px; text-shadow: 0 1px 0 #000; }
+.h5-bau { position: relative; font-size: 28px; animation: car2Flutua 1.4s ease-in-out infinite; } .h5-bau .bolha { position: absolute; top: -6px; right: -10px; }
+.h5-jogar-wrap { position: relative; display: flex; align-items: stretch; }
+.h5-jogar { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 320px; height: 92px; padding: 0 30px; border: 0; border-radius: 22px 0 0 22px; cursor: pointer; font: inherit; color: #fff;
+  background: linear-gradient(180deg, #ffb04a, #ff6a3a 45%, #e2384e); box-shadow: inset 0 0 0 3px #ffe36a, inset 0 -8px 0 rgba(0,0,0,.18), 0 8px 0 #7a1a2a, 0 0 40px rgba(255,140,60,.55);
+  transition: transform .12s, filter .12s; animation: h5Respira 2.6s ease-in-out infinite; }
+.h5-jogar:hover { transform: translateY(-3px); filter: brightness(1.08); } .h5-jogar:active { transform: translateY(3px); }
+@keyframes h5Respira { 50% { box-shadow: inset 0 0 0 3px #fff6c0, inset 0 -8px 0 rgba(0,0,0,.18), 0 8px 0 #7a1a2a, 0 0 60px rgba(255,170,80,.8); } }
+.h5-jogar-t { font-size: 40px; font-weight: 900; letter-spacing: 4px; line-height: 1; text-transform: uppercase; text-shadow: 0 3px 0 #8a1a2a; }
+.h5-jogar-m { margin-top: 4px; font-size: 13px; font-weight: 900; padding: 2px 12px; border-radius: 99px; background: rgba(0,0,0,.25); }
+.h5-modo { width: 52px; border: 0; border-radius: 0 22px 22px 0; cursor: pointer; font-size: 22px; color: #fff; background: linear-gradient(180deg, #e2384e, #a01a3a); box-shadow: inset 0 0 0 3px #ffe36a, 0 8px 0 #5a0a1a; }
+.h5-modos { position: absolute; bottom: 108px; left: 50%; transform: translateX(-50%); z-index: 40; width: 360px; padding: 8px; border-radius: 16px; background: #1c1436; box-shadow: inset 0 0 0 2px rgba(255,214,120,.45), 0 12px 30px rgba(0,0,0,.6);
+  display: none; flex-direction: column; gap: 4px; }
+.h5-modos.aberto { display: flex; animation: fmEntra .2s ease-out; }
+.h5-modos button { display: flex; flex-direction: column; align-items: flex-start; padding: 9px 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; font: inherit; cursor: pointer; text-align: left; }
+.h5-modos button b { font-size: 15px; display: flex; align-items: center; gap: 4px; } .h5-modos button b .ico { width: 16px; height: 16px; } .h5-modos button span { font-size: 12px; color: #c8b8e8; }
+.h5-modos button:hover { background: rgba(255,207,58,.15); } .h5-modos button.on { box-shadow: inset 0 0 0 2px #ffcf3a; } .h5-modos button.bloq { opacity: .5; }
+.h5-online { justify-self: end; display: flex; align-items: center; gap: 4px; padding: 8px 16px; border-radius: 99px; background: var(--vidro); box-shadow: var(--borda); color: #c8f0c0; font-size: 14px; }
+.h5-online b { color: #fff; } .h5-off { width: 9px; height: 9px; border-radius: 50%; background: #8a7aa8; margin-right: 4px; }
+/* vitrine na mesa */
+.hub5 .cl-ator.parceiro, .hub5 .cl-ator.vitrine { cursor: pointer; }
+.h5-st { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font-size: 11px; color: #ffd84a; text-shadow: 0 1px 0 #000, 0 0 6px rgba(255,200,80,.8); white-space: nowrap; pointer-events: none; }
+.cl-ator.h5-pula .spr { animation: spr var(--dur) steps(var(--f)) infinite, carPulo .6s cubic-bezier(.3,1.6,.5,1); }
+.h5-coracao { position: absolute; left: 50%; top: -10px; font-style: normal; font-size: 22px; color: #ff6a8a; text-shadow: 0 2px 0 #3a0a1a; pointer-events: none; animation: h5Sobe .9s ease-out forwards; }
+@keyframes h5Sobe { from { opacity: 1; transform: translate(-50%, 0) scale(.6); } to { opacity: 0; transform: translate(-50%, -50px) scale(1.3); } }
+/* JOGAR no canto inferior direito: o centro fica para a vitrine na mesa */
+.h5-baixo { display: flex; align-items: flex-end; justify-content: space-between; background: none; pointer-events: none; }
+.h5-baixo > * { pointer-events: auto; }
+.h5-lado-dir { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.h5-jogar { min-width: 300px; height: 86px; }
+.h5-modos { left: auto; right: 0; transform: none; bottom: 100px; }
+.hub5 .mn3-legal { z-index: 21; bottom: 6px; left: 30%; right: 30%; font-size: 10px; }

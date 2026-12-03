@@ -85,7 +85,7 @@ mostrarResultado = function () {
     <div class="rs-premios">${vida}${chips.join('')}</div>
     ${elim ? `<div class="rs-elim">${elim}</div>` : ''}
     ${outras ? `<details class="rs-outras"><summary>Outras lutas da rodada</summary>${outras}</details>` : ''}
-    <div class="rs-botoes"><a class="cafe-btn" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer" title="Gostou? Pague um cafezinho no Ko-fi">${ico('m-kofi')}<span>Cafezinho</span></a><button class="btn b-grande ${v === 'jogador' ? 'b-verde' : ''}" id="bCont">Continuar</button></div>`, `modal-res2 ${classe}`);
+    <div class="rs-botoes"><button class="btn b-grande ${v === 'jogador' ? 'b-verde' : ''}" id="bCont">Continuar</button></div>`, `modal-res2 ${classe}`);
   if (mvp) aplicarSprite($('rsMvp'), mvp.id, 'Idle', 0);
   // números contando e a vida descendo
   document.querySelectorAll('.rs-num').forEach(n => contarAte(n, +n.dataset.v, 700, '+'));
@@ -100,10 +100,3 @@ mostrarResultado = function () {
   if (typeof emoteDosBots === 'function') emoteDosBots();
   renderTudo();
 };
-
-// cafezinho fixo ao lado do botão Menu durante a partida: leva direto ao Ko-fi
-(() => {
-  const menu = document.getElementById('bPausa');
-  if (!menu || document.getElementById('bCafe')) return;
-  menu.insertAdjacentHTML('afterend', `<a class="cafe-hud" id="bCafe" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer" title="Gostou do jogo? Pague um cafezinho no Ko-fi">${ico('m-kofi')}</a>`);
-})();
