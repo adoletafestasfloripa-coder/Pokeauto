@@ -3090,3 +3090,9 @@ body:has(#zonaVenda.on) .dp-zona{background:rgba(61,139,253,.35);border-color:#9
 .pk-box{position:relative;width:64px;height:70px;--esc:1.6}
 .pk-box .spr{left:50%;top:auto;bottom:4px;transform:translate(-50%,22%) scale(var(--esc));transform-origin:50% 78%}
 .nt-cab-arte img{width:74px;height:74px}
+
+/* atalho para o jogo irmão (Pokélatro) */
+.h5-irmao { display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 99px; text-decoration: none; color: #d8ccff; font-weight: 900; font-size: 13px;
+  background: rgba(120,90,255,.16); box-shadow: inset 0 0 0 2px rgba(170,150,255,.45); transition: transform .15s; }
+.h5-irmao img { width: 30px; height: 30px; border-radius: 8px; image-rendering: pixelated; }
+.h5-irmao:hover { transform: translateY(-2px); color: #fff; }

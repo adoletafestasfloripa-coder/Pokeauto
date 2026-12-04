@@ -10,6 +10,7 @@
 </head>
 <body>
 <div id="game">
+<script>/* escala já na abertura, antes dos scripts: evita o palco torto no canto */(function(){var g=document.getElementById('game'),s=Math.min(innerWidth/1600,innerHeight/900);g.style.width=Math.ceil(innerWidth/s)+'px';g.style.height=Math.ceil(innerHeight/s)+'px';g.style.transform='translate(-50%,-50%) scale('+s+')';})();</script>
   <div id="fundo"></div>
   <div id="veuHud"></div>
 

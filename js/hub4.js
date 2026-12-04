@@ -68,6 +68,7 @@ function ligarPresencaHub() {
 }
 
 // ---------- o HUD novo ----------
+const POKELATRO_URL = 'https://pokelatro.vercel.app/';
 const MODOS_HUB = [
   { id: 'normal', nome: 'Normal', d: 'Contra bots ou jogadores', alvo: '#mBots' },
   { id: 'ranqueada', nome: 'Ranqueada', d: 'Vale pontos de liga', alvo: '#mRank' },
@@ -139,6 +140,7 @@ function montarHub5(t, p) {
         <div class="h5-sino-wrap"><button class="h5-sino" id="h5Sino" title="Notificações">🔔${avisos.length ? `<b class="bolha">${avisos.length}</b>` : ''}</button>
           <div class="h5-avisos" id="h5Avisos">${avisos.length ? avisos.map((a, i) => `<button data-i="${i}">${ico(a.ico)}<span>${a.txt}</span></button>`).join('') : '<p>Tudo em dia! Nenhuma notificação.</p>'}</div></div>
         <div class="h5-slot-idioma"></div>
+        <a class="h5-irmao" href="${POKELATRO_URL}" target="_blank" rel="noopener" title="Jogue também o Pokélatro"><img src="${POKELATRO_URL}icone/icone-192.png" alt=""><span>Pokélatro</span></a>
         <a class="h5-apoiar" href="${KOFI_URL}" target="_blank" rel="noopener noreferrer" title="Gostou do jogo? Apoie no Ko-fi">${ico('m-kofi')}<span>Apoiar</span></a>
         <div class="h5-slot-selo"></div>
         <button class="h5-perfil" id="h5Perfil" title="Seu perfil">
