@@ -7,16 +7,16 @@
 //  Para a próxima versão: troque VERSAO_JOGO e as SECOES_NOTAS.
 // =====================================================================
 
-const VERSAO_JOGO = { n: '1.6', id: '1.6.0', nome: 'Modos de Jogo', data: 'Dezembro de 2026' };
+const VERSAO_JOGO = { n: '1.7', id: '1.7.0', nome: 'Comunidade', data: 'Dezembro de 2026' };
 const CHAVE_NOTAS = 'pac.versaoVista';
 
 const SECOES_NOTAS = [
-  { id: 'modos', ico: 'espadas', cor: '#ff8a3a', titulo: 'Três modos novos', resumo: 'Para variar a partida e não enjoar.' },
-  { id: 'arenas', ico: 'm-visual', cor: '#2fc28a', titulo: 'Arenas com profundidade', resumo: 'Terraços, copas e 4 tabuleiros novos.' },
-  { id: 'pedestais', ico: 'm-pokedex', cor: '#b06aff', titulo: '12 pedestais', resumo: 'O banco do parceiro virou pedestal.' },
-  { id: 'vitorias', ico: 'estrela', cor: '#ffcf3a', titulo: '9 estilos de vitória', resumo: 'Comemore do seu jeito.' },
-  { id: 'hub', ico: 'm-loja', cor: '#3d8bfd', titulo: 'Menu, Loja e idiomas', resumo: 'HUB novo, Loja com vitrine, 10 idiomas.' },
+  { id: 'ideias', ico: 'm-ideias', cor: '#2fd0c0', titulo: 'Mural de Ideias', resumo: 'Você sugere, a comunidade curte.' },
+  { id: 'ranked', ico: 'm-ranqueada', cor: '#ffcf3a', titulo: 'Top 5 da Ranqueada', resumo: 'Os melhores da temporada no HUB.' },
+  { id: 'feedback', ico: 'm-creditos', cor: '#3d8bfd', titulo: 'Fale com o dev', resumo: 'Bugs, críticas e elogios direto.' },
+  { id: 'extras', ico: 'estrela', cor: '#b06aff', titulo: 'E mais', resumo: 'Pokélatro, abertura e correções.' },
   { id: 'johto', ico: 'liga-poke', cor: '#e2384e', titulo: 'Em breve: Johto', resumo: 'A Geração 2 está a caminho.' },
+  { id: 'modos', ico: 'espadas', cor: '#ff8a3a', titulo: 'Da versão 1.6', resumo: 'Turbo, Liga dos Ginásios e Dupla.' },
 ];
 
 const versaoVista = () => { try { return localStorage.getItem(CHAVE_NOTAS); } catch { return null; } };
@@ -24,6 +24,49 @@ const marcarNotasVistas = () => { try { localStorage.setItem(CHAVE_NOTAS, VERSAO
 
 function corpoNotas(id) {
   const p = perfilAtual();
+  if (id === 'ideias') {
+    const exemplo = (pos, curt, on, titulo, cat, cor) => `<div class="id-item"><span class="id-curtir ${on ? 'on' : ''}"><span>❤</span><b>${curt}</b></span><div class="id-corpo"><div class="id-linha1"><span class="id-pos p${pos}">#${pos + 1}</span><b>${titulo}</b></div><div class="id-meta"><span class="id-cat" style="--cc:${cor}">${cat}</span></div></div></div>`;
+    return `
+      <p class="nt-lead"><b>Agora quem decide as próximas atualizações é você!</b> Abra o botão Ideias no menu do HUB.</p>
+      <div class="nt-ideias-ex">${exemplo(0, 42, true, 'Exemplo: Dupla online com amigos', 'Modo de jogo', '#ffb020')}${exemplo(1, 17, false, 'Exemplo: mais Pokémon de Água', 'Pokémon', '#e2384e')}</div>
+      <ul class="nt-lista">
+        <li>Sugira uma ideia com título, explicação e categoria (até 3 por dia).</li>
+        <li>Curta as ideias dos outros jogadores. <b>As mais curtidas entram no jogo!</b></li>
+        <li>Acompanhe o que foi planejado e o que já está no jogo, com a resposta do dev.</li>
+      </ul>
+      <button class="btn b-verde nt-abrir" data-aba="top">Abrir o Mural de Ideias</button>`;
+  }
+  if (id === 'ranked') {
+    return `
+      <p class="nt-lead">O HUB agora mostra o Top 5 da Ranqueada da temporada, ao vivo, na coluna da direita.</p>
+      <div class="h5-rank nt-rank"><div class="h5-rot">${ico('m-ranqueada')} Top 5 da Ranqueada</div><div class="rk-lista" id="ntRank"><div class="rk-vazio">Carregando...</div></div></div>
+      <ul class="nt-lista">
+        <li>Medalhas de ouro, prata e bronze para os três primeiros.</li>
+        <li>Se você estiver no Top 5, o seu nome aparece em destaque.</li>
+        <li>Clique no mural para abrir o Hall da Fama.</li>
+      </ul>`;
+  }
+  if (id === 'feedback') {
+    return `
+      <p class="nt-lead">Achou um bug? Tem uma crítica ou um elogio? <b>Agora dá para falar direto com o desenvolvedor.</b></p>
+      <div class="nt-cards">
+        <div class="nt-card" style="--cc:#e2384e"><span class="nt-emo">🐞</span><b>Bug</b><span>Conte o que você fez e o que aconteceu.</span></div>
+        <div class="nt-card" style="--cc:#ffb020"><span class="nt-emo">💡</span><b>Sugestão</b><span>Uma ideia só para o dev, sem votação.</span></div>
+        <div class="nt-card" style="--cc:#ff7ab8"><span class="nt-emo">💖</span><b>Elogio</b><span>Gostou de algo? Conta pra gente!</span></div>
+        <div class="nt-card" style="--cc:#2fc28a"><span class="nt-emo">💬</span><b>Outro</b><span>Qualquer outra coisa.</span></div>
+      </div>
+      <p class="nt-nota">A mensagem é privada: só o desenvolvedor lê.</p>
+      <button class="btn b-verde nt-abrir" data-aba="feedback">Enviar feedback</button>`;
+  }
+  if (id === 'extras') {
+    return `
+      <div class="nt-cards">
+        <div class="nt-card" style="--cc:#7a5aff"><img class="nt-pokelatro" src="${POKELATRO_URL}icone/icone-192.png" alt=""><b>Conheça o Pokélatro</b><span>O nosso outro jogo! O atalho fica no topo do HUB e abre numa nova aba.</span></div>
+        <div class="nt-card" style="--cc:#2fc28a">${ico('m-abertura', 'ico-g')}<b>Abertura sem tremida</b><span>A tela não aparece mais torta por um instante ao abrir o jogo.</span></div>
+        <div class="nt-card" style="--cc:#e2384e">${ico('m-pokedex', 'ico-g')}<b>Prévia de Johto</b><span>Uma página nova mostra o que vem na Geração 2.</span></div>
+        <div class="nt-card" style="--cc:#ffb020">${ico('m-opcoes', 'ico-g')}<b>Tudo traduzido</b><span>O mural, o ranking e o feedback estão nos 10 idiomas.</span></div>
+      </div>`;
+  }
   if (id === 'modos') {
     const modo = (m, arte, itens) => `
       <div class="nt-modo" style="--mc:${MODO_INFO[m].cor}">
@@ -33,49 +76,13 @@ function corpoNotas(id) {
           <button class="btn b-peq nt-ir" data-modo="${m}">Jogar ${MODO_INFO[m].nome}</button></div>
       </div>`;
     return `
-      <p class="nt-lead">Escolha o modo na setinha ao lado do botão <b>JOGAR</b>, no HUB.</p>
+      <p class="nt-lead">Chegaram na versão 1.6. Escolha o modo na setinha ao lado do botão JOGAR, no HUB.</p>
       ${modo('turbo', `<div class="nt-turbo"><b>60</b><span>de vida</span><b>5</b><span>rodadas</span></div>`,
         ['Partida pela metade do tempo: estágios de 5 rodadas.', 'Começa no nível 3, com 6 de ouro, e ganha mais ouro e XP por rodada.', 'As derrotas doem 50% a mais. Ótimo para uma partida rápida.'])}
       ${modo('liga', `<div class="nt-ligas">${['brock', 'misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni'].map(id => `<img class="pix" src="${retratoURL(liderPorId(id).avatar)}" alt="">`).join('')}</div>`,
         ['Campanha solo: os 8 Líderes de Kanto, um por ginásio, cada um com uma regra.', 'Perdeu para o líder? Revanche na rodada seguinte.', 'Depois, a Elite dos Quatro e o Campeão. Quem vencer ganha o título e a moldura de Campeão de Kanto.'])}
       ${modo('dupla', `<div class="nt-dupla"><div class="pk-box">${spriteHTML(p ? itemCosmetico('parceiro', p.equipado.parceiro).poke : 25, 'Idle', 2)}</div><span>+</span><div class="pk-box">${spriteHTML(66, 'Idle', 2)}</div></div>`,
         ['Você e um treinador parceiro contra outras 3 duplas.', 'A vida é compartilhada: cada derrota tira vida da dupla.', 'Arraste Pokémon para o painel do parceiro para mandar para ele. Ele também te ajuda!'])}`;
-  }
-  if (id === 'arenas') {
-    const novos = ['sakura', 'deserto', 'pantano', 'ceu'].map(k => COSMETICOS.tabuleiro.find(c => c.id === k)).filter(Boolean);
-    return `
-      <p class="nt-lead">As arenas e o menu ganharam um <b>falso 3D</b>: o fundo sobe em terraços de pedra, com escadas, lanternas e árvores que balançam na frente da câmera.</p>
-      <div class="nt-grade4">${novos.map(c => `<div class="nt-tab">${previaCosmetico('tabuleiro', c)}<b>${c.nome}</b><span>${c.preco} Fichas</span></div>`).join('')}</div>
-      <ul class="nt-lista">
-        <li><b>4 tabuleiros novos</b> na Loja, com prévia em cada carta. No Pântano Sombrio é sempre noite!</li>
-        <li>Partículas novas: pétalas, areia ao vento e nuvens passando.</li>
-        <li>O banco do parceiro acompanha o tabuleiro que você equipou.</li>
-        <li>A aba de tabuleiros da Loja abre na hora, sem travadinha.</li>
-      </ul>`;
-  }
-  if (id === 'pedestais') {
-    const lista = ['folha', 'pokebola', 'nuvem', 'runas', 'trono', 'celeste'].map(k => COSMETICOS.banco.find(c => c.id === k)).filter(Boolean);
-    return `
-      <p class="nt-lead">O banco onde o seu parceiro fica virou um <b>pedestal</b>, com brilho e efeitos próprios. São 12 no total, 6 deles novos.</p>
-      <div class="nt-grade3">${lista.map(c => `<div class="nt-ped">${previaCosmetico('banco', c)}<b>${c.nome}</b><span>${c.desc || ''}</span></div>`).join('')}</div>
-      <p class="nt-nota">Quem já tinha um banco ganhou o pedestal equivalente. Nada foi perdido.</p>`;
-  }
-  if (id === 'vitorias') {
-    const novas = ['petalas', 'bolhas', 'coracoes', 'notas', 'moedas', 'neve', 'chamas', 'aurora', 'lendaria'].map(k => COSMETICOS.vitoria.find(c => c.id === k)).filter(Boolean);
-    return `
-      <p class="nt-lead">Clique num estilo para ver como fica. Eles aparecem quando você vence uma partida.</p>
-      <div class="nt-vit-palco" id="ntVit"><span>Clique num estilo abaixo</span></div>
-      <div class="nt-chips">${novas.map(c => `<button class="nt-chip" data-v="${c.id}">${c.nome}<small>${c.preco}</small></button>`).join('')}</div>`;
-  }
-  if (id === 'hub') {
-    return `
-      <div class="nt-cards">
-        <div class="nt-card" style="--cc:#ffb020">${ico('m-loja', 'ico-g')}<b>HUB novo</b><span>Botões grandes à esquerda, eventos e missões à direita e o JOGAR com seletor de modo.</span></div>
-        <div class="nt-card" style="--cc:#b06aff">${ico('m-visual', 'ico-g')}<b>Loja com vitrine</b><span>Item em destaque, raridade em cada carta e contagem da coleção em cada aba.</span></div>
-        <div class="nt-card" style="--cc:#3d8bfd">${ico('m-opcoes', 'ico-g')}<b>10 idiomas</b><span>Português, inglês, espanhol, francês, alemão, italiano, japonês, coreano, russo e chinês.</span></div>
-        <div class="nt-card" style="--cc:#2fc28a">${ico('m-pokedex', 'ico-g')}<b>Pokédex por região</b><span>Abas de Kanto e Johto para achar as famílias mais rápido.</span></div>
-      </div>
-      <p class="nt-nota">Também corrigimos sprites cortados na Loja e elementos que se sobrepunham no topo do HUB.</p>`;
   }
   if (id === 'johto') {
     const ids = [152, 155, 158, 179, 215, 248, 243, 244, 245, 249, 250];
@@ -123,6 +130,8 @@ function abrirNotas() {
       fecharModal();
       if (p) abrirModoIntro(p, b.dataset.modo);
     });
+    c.querySelectorAll('.nt-abrir').forEach(b => b.onclick = () => { fecharModal(); abrirIdeias(b.dataset.aba); });
+    if (id === 'ranked' && typeof buscarRankHub === 'function') buscarRankHub().then(r => { const el = $('ntRank'); if (el) el.innerHTML = r.lista.length ? linhasRankHub(r.lista, r.euId) : '<div class="rk-vazio">Ninguém pontuou ainda nesta temporada. Jogue a Ranqueada e seja o primeiro!</div>'; });
     c.querySelectorAll('.nt-chip').forEach(b => b.onclick = () => {
       tocar('selecionar');
       c.querySelectorAll('.nt-chip').forEach(x => x.classList.toggle('on', x === b));

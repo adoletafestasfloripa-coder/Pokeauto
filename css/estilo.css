@@ -3209,3 +3209,11 @@ body:has(#zonaVenda.on) .dp-zona{background:rgba(61,139,253,.35);border-color:#9
 .rk-pts{display:flex;align-items:center;gap:3px;font-weight:900;font-size:14px}
 .rk-pts .ico{width:22px;height:22px}
 .rk-vazio{padding:8px 4px;font-size:12.5px;color:#cfc4f0}
+/* nota 1.7 */
+.nt-ideias-ex{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.nt-ideias-ex .id-item{animation:none}
+.nt-abrir{margin-top:14px}
+.nt-rank{cursor:default;max-width:420px;margin:6px auto}
+.nt-rank:hover{transform:none}
+.nt-emo{grid-row:span 2;font-size:32px;line-height:1}
+.nt-pokelatro{grid-row:span 2;width:40px;height:40px;border-radius:10px;image-rendering:pixelated}

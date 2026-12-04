@@ -118,7 +118,7 @@ function montarHub5(t, p) {
     ['m-tutorial', 'Tutorial', '#mTutorial'], ['m-opcoes', 'Opções', '#mSom'], ['m-creditos', 'Créditos', '#mCreditos'],
   ];
   const eventos = [
-    { cor: '#c060ff', ico: 'insignia', rot: `Atualização ${typeof VERSAO_JOGO !== 'undefined' ? VERSAO_JOGO.n : ''}`, t: 'Três modos novos!', d: 'Turbo, Liga dos Ginásios e Dupla. Veja tudo o que entrou.', ir: () => abrirNotas() },
+    { cor: '#2fd0c0', ico: 'm-ideias', rot: `Atualização ${typeof VERSAO_JOGO !== 'undefined' ? VERSAO_JOGO.n : ''}`, t: 'Mural de Ideias!', d: 'Sugira atualizações e curta as melhores. Veja tudo o que entrou.', ir: () => abrirNotas() },
     { cor: '#e2384e', ico: D.ico || 'm-desafio', rot: `Desafio da semana · ${diasFimSemana()}d`, t: D.nome, d: D.desc || 'Top 4 ganha moldura e 150 Fichas', ir: () => clicar('#mDesafio') },
     { cor: '#ffb020', ico: 'm-temporada', rot: `Temporada ${T.n} · termina em ${T.dias}d`, t: liberada ? liga.nome : 'Treinamento', d: liberada ? `${p.pdl || 0} pontos de liga` : `${p.partidas}/${PARTIDAS_PARA_RANQUEADA} partidas para a Ranqueada`, ir: () => clicar('#mRank') },
     { cor: '#c060ff', ico: 'megapedra', rot: 'Novidade', t: 'Mega Evolução', d: 'Dê uma Megapedra a um Pokémon 3★ e veja ele Mega Evoluir.', ir: () => clicar('#mComo') },
