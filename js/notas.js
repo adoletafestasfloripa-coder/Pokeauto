@@ -81,7 +81,7 @@ function corpoNotas(id) {
     const ids = [152, 155, 158, 179, 215, 248, 243, 244, 245, 249, 250];
     return `
       <p class="nt-lead">A base da <b>Geração 2</b> já está no jogo. O que vem por aí:</p>
-      <div class="nt-johto">${ids.map((n, i) => `<img class="pix" src="${retratoURL(n)}" style="--i:${i}" alt="">`).join('')}</div>
+      <div class="nt-johto">${ids.map((n, i) => `<div class="pk-box eb-silh" style="--i:${i}">${spriteHTML(n, 'Idle', 0)}</div>`).join('')}</div>
       <ul class="nt-lista">
         <li>Famílias de Johto, com os <b>tipos Sombrio e Aço</b>.</li>
         <li><b>Dia e noite</b>: alguns tipos ficam mais fortes em cada hora.</li>

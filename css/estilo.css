@@ -3096,3 +3096,36 @@ body:has(#zonaVenda.on) .dp-zona{background:rgba(61,139,253,.35);border-color:#9
   background: rgba(120,90,255,.16); box-shadow: inset 0 0 0 2px rgba(170,150,255,.45); transition: transform .15s; }
 .h5-irmao img { width: 30px; height: 30px; border-radius: 8px; image-rendering: pixelated; }
 .h5-irmao:hover { transform: translateY(-2px); color: #fff; }
+
+/* ---------- Em breve: Johto ---------- */
+.modal-caixa.modal-embreve{width:900px;padding:0;overflow:hidden;text-align:center;animation:ntEntra .45s cubic-bezier(.2,1.3,.4,1)}
+.eb-ceu{position:relative;height:330px;overflow:hidden;background:linear-gradient(100deg,rgba(255,176,32,.35),transparent 38%,transparent 62%,rgba(170,200,255,.35)),linear-gradient(#0b0a2a,#2a1a55 60%,#5a2f5e)}
+.eb-estrelas i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.2;animation:ebPisca 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .17s)}
+@keyframes ebPisca{50%{opacity:.95;transform:scale(1.6)}}
+.eb-lendario{position:absolute;top:70px;animation:ebFlutua 4s ease-in-out infinite}
+.eb-ouro{left:24px}.eb-prata{right:24px;animation-delay:-2s}
+.eb-silh .spr{filter:brightness(0) drop-shadow(0 0 4px rgba(120,180,255,.95));animation:spr var(--dur) steps(var(--f)) infinite,ebRevela 4s ease-in-out infinite;animation-delay:0s,calc(var(--i) * .3s)}
+@keyframes ebRevela{0%,60%,100%{filter:brightness(0) drop-shadow(0 0 4px rgba(120,180,255,.95))}75%,90%{filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}}
+.pk-box.eb-grande{width:200px;height:200px;--esc:3}
+.eb-ouro .eb-silh .spr{filter:brightness(0) drop-shadow(0 0 4px rgba(255,190,60,.95));animation:spr var(--dur) steps(var(--f)) infinite}
+.eb-prata .eb-silh .spr{filter:brightness(0) drop-shadow(0 0 4px rgba(160,200,255,.95));animation:spr var(--dur) steps(var(--f)) infinite}
+.eb-prata .pk-box{transform:scaleX(-1)}
+@keyframes ebFlutua{50%{transform:translateY(-10px)}}
+.eb-titulo{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:420px;color:#fff}
+.eb-pilula{display:inline-block;padding:4px 16px;border-radius:99px;background:#ffcf3a;color:#4a2a08;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;animation:ebPulsa 1.6s ease-in-out infinite}
+@keyframes ebPulsa{50%{box-shadow:0 0 0 6px rgba(255,207,58,.25)}}
+.eb-titulo i{display:block;margin-top:10px;font-style:normal;font-weight:900;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#d8ccff}
+.eb-titulo h2{margin:0;font-size:84px;line-height:1;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(90deg,#ffcf3a,#fff6d0 50%,#cfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #1b1030)}
+.eb-titulo p{margin:8px 0 0;font-size:15px;opacity:.9}
+.eb-iniciais{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:18px}
+.eb-iniciais .pk-box{width:84px;height:84px;--esc:2.6}
+.nt-johto .pk-box{width:62px;height:66px;--esc:1.5}
+.eb-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 18px 6px}
+.eb-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 30%,transparent),rgba(255,255,255,.03));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cc) 55%,transparent)}
+.eb-card .ico{width:44px;height:44px}
+.eb-card b{font-size:16px;color:#fff}
+.eb-card span{font-size:12.5px;line-height:1.35;opacity:.85}
+.eb-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 16px}
+.eb-rodape .fraco{font-size:13px}
+.eb-rodape .btn{min-width:240px}
+.modal-embreve .jm-fechar{position:absolute;top:12px;right:12px}
