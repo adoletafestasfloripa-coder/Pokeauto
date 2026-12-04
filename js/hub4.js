@@ -90,7 +90,7 @@ abrirMenu = function () {
 function montarHub5(t, p) {
   t.classList.add('hub5');
   clearInterval(HUB5.timer);
-  const clicar = (sel) => { const b = t.querySelector(sel); if (b) b.click(); };
+  const clicar = (sel) => { if (sel === '#mIdeias') return abrirIdeias(); const b = t.querySelector(sel); if (b) b.click(); };
   const bolhaDe = (sel) => { const b = t.querySelector(sel + ' .bolha'); return b ? b.textContent : ''; };
   const liberada = p.partidas >= PARTIDAS_PARA_RANQUEADA;
   const liga = ligaDe(p.pdl || 0), T = temporadaAtual(), D = desafioDaSemana();
@@ -111,6 +111,7 @@ function montarHub5(t, p) {
   const menu = [
     ['m-loja', 'Loja', '#mLoja', '#ffb020'], ['m-visual', 'Coleção', '#mPerfil', '#b06aff'], ['m-pokedex', 'Pokédex', '#mDex', '#ff5a5a'],
     ['m-cla', 'Clã', '#mCla', '#3d8bfd'], ['m-salas', 'Salas', '#mSalas', '#2fc28a'], ['m-conquistas', 'Conquistas', '#mConq', '#ff8a3a'],
+    ['m-ideias', 'Ideias', '#mIdeias', '#2fd0c0'],
   ];
   const atalhos = [
     ['m-historico', 'Histórico', '#mHist'], ['m-fama', 'Hall da Fama', '#mFama'], ['m-como', 'Como jogar', '#mComo'],
